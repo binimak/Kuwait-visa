@@ -1055,89 +1055,54 @@ button:focus-visible,a:focus-visible{
 // =======================
 
 const users = {
-
-  "245867": {
-    name: "M/r Ashenafi Fitebo Hochesso",
-    gender: "Male ",
-    age: "47",
-    dob: "13/03/1972",
-    elmis: "ELMIS-245867",
-    passport: "EP1110797",
-    phone: "+251926391450",
-    birth: "ኢትዮጵያ",
-    visa: "ስራ ቪዛ",
-    country: "ኩዌት 🇰🇼",
-    photo: "https://res.cloudinary.com/dwclusteb/image/upload/v1795676624/IMG-20261125-WA0003_sbpgzj.jpg",
-    doc: "https://res.cloudinary.com/dwclusteb/image/upload/v1795678411/Screenshot_20261126_103124_Code_Studio_ehqfui.jpg ",
-    doc2: "https://res.cloudinary.com/dwclusteb/image/upload/v1796021187/Picsart_26-11-30_07-20-52-444_rn8pe9.jpg "
-  },
-
-  "145413": {
-    name: "M/r Melaku Meremro Hoshe",
-    gender: "Male",
-    age: "47",
-    dob: "08/11/1972",
-    elmis: "ELMIS-145413",
-    passport: "EP00734290",
-    phone: "+251911711578",
-    birth: "Ethiopia ",
-    visa: "Work Visa",
-    country: "Kuwait 🇰🇼",
-    photo: "https://res.cloudinary.com/dwclusteb/image/upload/v1795455101/IMG-20261123-WA0013_wepwm6.jpg",
-    doc: "https://res.cloudinary.com/dwclusteb/image/upload/v1795466873/Screenshot_20261123_233827_Chrome_c6szte.jpg ",
-    doc2: "https://res.cloudinary.com/dwclusteb/image/upload/v1796042251/Picsart_26-11-30_15-34-14-872_dfb2pm.jpg "
-  },
-
-  "139100": {
-    name: "M/r Daniel Nigus Basazin",
-    gender: "Male",
-    age: "29",
-    dob: "25/04/1990",
-    elmis: "ELMIS-139144",
-    passport: "EQ1151842",
-    phone: "+251923121283",
-    birth: "Ethiopia",
-    visa: "Work Visa",
-    country: "Kuwait 🇰🇼",
-    photo: "https://res.cloudinary.com/dwclusteb/image/upload/v1794686028/IMG_20261114_224546_924_i1lj0l.jpg ",
-    doc: "https://res.cloudinary.com/dwclusteb/image/upload/v1795605332/IMG-20261125-WA0012_a2tgfc.jpg ",
-    doc2: "https://res.cloudinary.com/dwclusteb/image/upload/v1795418613/Screenshot_20261123_102303_Chrome_bjxm0q.jpg "
-    },
-
-  "439100": {
-    name: "M/r EBRAHIM HUSEN KITILA ",
-    gender: "Male",
-    age: "30",
-    dob: " 19/03/1988",
-    elmis: "ELMIS-439144",
-    passport: "EQ2492732",
-    phone: "Private ",
-    birth: "Ethiopia",
-    visa: "Work Visa",
-    country: "Kuwait 🇰🇼",
-    photo: "https://res.cloudinary.com/dwclusteb/image/upload/v1795756119/IMG_20261127_080720_911_mfkg3j.jpg ",
-    doc: "https://res.cloudinary.com/dwclusteb/image/upload/v1795780482/Screenshot_20261127_143800_WebCode_enwk9k.jpg",
-    doc2: "https://res.cloudinary.com/dwclusteb/image/upload/v1796042251/Picsart_26-11-30_15-34-14-872_dfb2pm.jpg "
-       },
-
-  "469190": {
-    name: "M/r ABAS HAJI SHAKA",
-    gender: "Male",
-    age: "24",
-    dob: "02/09/1994",
-    elmis: "ELMIS-469190",
-    passport: "EQ1333966",
-    phone: "Private ",
-    birth: "Ethiopia",
-    visa: "Work Visa",
-    country: "Kuwait 🇰🇼",
-    photo: "https://res.cloudinary.com/dwclusteb/image/upload/v1795796802/IMG-20261127-WA0001_u0mkxe.jpg ",
-    doc: "https://res.cloudinary.com/dwclusteb/image/upload/v1795798441/Screenshot_20261127_195203_WebCode_nnh1aw.jpg",
-    doc2: " "
+  "123456": {
+    name:"Sample User",
+    gender:"Not specified", 
+    age:"Not specified",
+    dob:"Not specified",
+    elmis:"DEMO-000001", 
+    passport:"DEMO-PASSPORT",
+    phone:"Sample phone", 
+    birth:"Sample City",
+    visa:"Work Visa (sample)",
+    country:"Kuwait (sample)", 
+    photo:"",
+    doc:"", 
+    doc2:"",
   }
-
 };
 
+const codeInput = document.getElementById("code");
+const message = document.getElementById("msg");
+document.getElementById("continueBtn").addEventListener("click", checkCode);
+codeInput.addEventListener("keydown", e => { if(e.key === "Enter") checkCode(); });
+codeInput.addEventListener("input", () => {
+  codeInput.value = codeInput.value.replace(/\D/g,"").slice(0,6);
+});
+
+function checkCode(){
+  const code = codeInput.value.trim();
+  if(!/^\d{6}$/.test(code)){
+    message.textContent = "Please enter a valid six-digit code.";
+    return;
+  }
+  const record = users[code];
+  if(!record){
+    message.textContent = "Code not found. Please check and try again.";
+    return;
+  }
+  try{
+    localStorage.setItem("user", JSON.stringify(record));
+    localStorage.setItem("vcode", code);
+    localStorage.setItem("elmis_personal_dashboard_v2", JSON.stringify({}));
+    message.style.color = "#16834b";
+    message.textContent = "Demo code accepted. Opening dashboard…";
+    window.location.href = "personal.html";
+  }catch(err){
+    message.style.color = "#c0392b";
+    message.textContent = "Could not save data in this browser. Please enable local storage.";
+  }
+}
 // =======================
 // CHECK CODE
 // =======================
