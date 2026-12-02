@@ -1048,268 +1048,69 @@ button:focus-visible,a:focus-visible{
 
   </div>
 </footer>
-
-
 <script>
-// =====================================
-// DEMO USER RECORDS
-// =====================================
-
+"use strict";
 const users = {
   "123456": {
-    // Personal Information
-    name: "DEMO USER",
-    firstName: "DEMO",
-    middleName: "SAMPLE",
-    lastName: "USER",
-    gender: "Male",
-    age: "24",
-    dob: "02/09/2002",
-    birthDate: "02/09/2002",
-    nationality: "Ethiopian",
-    birth: "Ethiopia",
-    elmis: "DEMO-123456",
-    nationalId: "",
-    passport: "",
-    phone: "",
-    email: "",
-    maritalStatus: "",
-    region: "",
-    city: "",
-    zone: "",
-    woreda: "",
-    kebele: "",
-    postalCode: "",
-
-    // Visa Information
-    visa: "Work Visa",
-    visaType: "Work Visa",
-    visaNumber: "",
-    country: "Kuwait",
-    departureCountry: "Ethiopia",
-    travelDate: "",
-    departure: "",
-    destination: "Kuwait",
-    arrival: "",
-    flight: "",
-    travelStatus: "",
-
-    // Education Information
-    educationLevel: "",
-    school: "",
-    fieldOfStudy: "",
-    qualification: "",
-    educationStart: "",
-    graduationYear: "",
-    educationCountry: "",
-    grade: "",
-
-    // Work Experience
-    company: "",
-    jobTitle: "",
-    employmentType: "",
-    workLocation: "",
-    workStart: "",
-    workEnd: "",
-    responsibilities: "",
-
-    // Skills & Training
-    primarySkill: "",
-    additionalSkills: "",
-    languages: "",
-    trainingCourse: "",
-    trainingCenter: "",
-    trainingDate: "",
-    trainingCertificate: "",
-
-    // Applications
-    applicationRef: "",
-    applicationJob: "",
-    employer: "",
-    applicationCountry: "",
-    applicationDate: "",
-    applicationStatus: "",
-
-    // Certificates
-    certificateName: "",
-    certificateIssuer: "",
-    certificateNumber: "",
-    certificateDate: "",
-    certificateExpiry: "",
-    certificateStatus: "",
-
-    // Bank Information
-    bankName: "",
-    accountHolder: "",
-    accountNumber: "",
-    branch: "",
-    accountType: "",
-    bankCode: "",
-
-    // Images
-    photo: "",
-    doc: "",
-    doc2: ""
+    name:"Sample User",
+    gender:"Not specified", age:"Not specified", dob:"Not specified",
+    nationality:"Ethiopian (sample)", elmis:"DEMO-000001",
+    nationalId:"SAMPLE-ID-0000", passport:"SAMPLE-PASSPORT",
+    phone:"Sample phone", email:"sample@example.com", maritalStatus:"Not specified",
+    region:"Not specified", city:"Not specified", zone:"Not specified",
+    woreda:"Not specified", kebele:"Not specified", postalCode:"Not specified",
+    birth:"Sample City", visa:"Work Visa (sample)", visaType:"Work Visa (sample)",
+    visaNumber:"SAMPLE-VISA-0000", country:"Kuwait (sample)",
+    departureCountry:"Ethiopia (sample)", departure:"Addis Ababa (ADD)",
+    destination:"Kuwait (sample)", arrival:"Kuwait International (KWI)",
+    travelDate:"Not specified", flight:"Not specified",
+    travelStatus:"Sample only — not verified",
+    educationLevel:"Not entered", school:"Not entered", institution:"Not entered",
+    fieldOfStudy:"Not entered", qualification:"Not entered", educationStart:"Not entered",
+    graduationYear:"Not entered", educationCountry:"Not entered", grade:"Not entered",
+    company:"Not entered", jobTitle:"Not entered", employmentType:"Not entered",
+    workLocation:"Not entered", workStart:"Not entered", workEnd:"Not entered",
+    responsibilities:"Not entered", primarySkill:"Not entered", additionalSkills:"Not entered",
+    languages:"Not entered", trainingCourse:"Not entered", trainingCenter:"Not entered",
+    trainingDate:"Not entered", trainingCertificate:"Not entered",
+    applicationRef:"DEMO-APP-000", applicationJob:"Not entered", employer:"Not entered",
+    applicationCountry:"Not entered", applicationDate:"Not entered",
+    applicationStatus:"Sample — not submitted",
+    certificateName:"Not entered", certificateIssuer:"Not entered",
+    certificateNumber:"SAMPLE-CERT-000", certificateDate:"Not entered",
+    certificateExpiry:"Not entered", certificateStatus:"Demo only — not verified",
+    bankName:"Sample Bank", accountHolder:"Sample Account Holder",
+    accountNumber:"DEMO-000000", branch:"Sample Branch",
+    accountType:"Sample account", bankCode:"Not entered",
+    photo:"", doc:"", doc2:""
   }
 };
-
-
-// =====================================
-// CHECK CODE AND OPEN PERSONAL PAGE
-// =====================================
-
-function checkCode() {
-
-  const input = document.getElementById("code");
-  const msg = document.getElementById("msg");
-
-  if (!input || !msg) return;
-
-  const code = input.value.trim();
-
-  if (!/^\d{6}$/.test(code)) {
-    msg.style.color = "#dc2626";
-    msg.textContent = "Please enter a valid 6-digit demo code.";
-    return;
-  }
-
-  const user = users[code];
-
-  if (!user) {
-    msg.style.color = "#dc2626";
-    msg.textContent = "Invalid demo code.";
-    return;
-  }
-
-  try {
-
-    // Save complete demo record
-    localStorage.setItem("user", JSON.stringify(user));
-
-    // Save entered demo code
-    localStorage.setItem("vcode", code);
-
-    msg.style.color = "#15803d";
-    msg.textContent = "Demo code accepted. Opening dashboard...";
-
-    // Open Personal Dashboard
-    setTimeout(function() {
-      window.location.href = "personal.html";
-    }, 500);
-
-  } catch (error) {
-
-    msg.style.color = "#dc2626";
-    msg.textContent = "Unable to save the demo information.";
-
-    console.error("Storage error:", error);
-  }
-}
-
-
-// =====================================
-// ENTER KEY SUPPORT
-// =====================================
-
-document.addEventListener("DOMContentLoaded", function() {
-
-  const codeInput = document.getElementById("code");
-
-  if (codeInput) {
-    codeInput.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        checkCode();
-      }
-    });
-  }
-
+const form=document.getElementById("accessForm");
+const codeInput=document.getElementById("code");
+const message=document.getElementById("message");
+codeInput.addEventListener("input",()=>{codeInput.value=codeInput.value.replace(/\D/g,"").slice(0,6)});
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  const code=codeInput.value.trim();
+  message.style.color="#c0392b";
+  if(!/^\d{6}$/.test(code)){message.textContent="Please enter a valid six-digit code.";return;}
+  const record=users[code];
+  if(!record){message.textContent="This demo code was not found.";return;}
+  try{
+    localStorage.setItem("user",JSON.stringify(record));
+    localStorage.setItem("vcode",code);
+    localStorage.removeItem("elmis_personal_dashboard_v2");
+    localStorage.setItem("elmis_active_tab","general");
+    message.style.color="#16834b";
+    message.textContent="Code accepted. Opening the sample dashboard…";
+    window.location.href="personal.html";
+  }catch(error){message.textContent="Could not save demo data in this browser.";}
 });
-
-
-// =====================================
-// CARDS NAVIGATION
-// =====================================
-
-document.querySelectorAll(".card").forEach(function(card, index) {
-
-  const pages = ["news1.html", "news2.html", "news3.html"];
-
-  if (pages[index]) {
-    card.addEventListener("click", function() {
-      window.location.href = pages[index];
-    });
-  }
-
-});
-
-
-// =====================================
-// NEWS CARDS NAVIGATION
-// =====================================
-
-document.querySelectorAll(".news-card").forEach(function(card, index) {
-
-  const pages = ["news4.html", "news5.html"];
-
-  if (pages[index]) {
-    card.addEventListener("click", function() {
-      window.location.href = pages[index];
-    });
-  }
-
-});
-
-
-// =====================================
-// SLIDER
-// =====================================
-
-window.addEventListener("load", function() {
-
-  const sliderImages = [
-    "https://e-lmis-online.netlify.app/image/photo_2025-11-29_18-23-08.jpg",
-    "https://e-lmis-online.netlify.app/image/photo_2025-11-26_21-51-36.jpg",
-    "https://e-lmis-online.netlify.app/image/photo_2025-11-29_18-58-10.jpg"
-  ];
-
-  const slider = document.querySelector(".slider img");
-
-  if (!slider) return;
-
-  let index = 0;
-
-  setInterval(function() {
-    index = (index + 1) % sliderImages.length;
-    slider.src = sliderImages[index];
-  }, 6000);
-
-});
-
-
-// =====================================
-// FAQ ACCORDION
-// =====================================
-
-document.querySelectorAll(".faq-btn").forEach(function(button) {
-
-  button.addEventListener("click", function() {
-
-    const content = button.nextElementSibling;
-
-    if (!content) return;
-
-    const isOpen = content.style.display === "block";
-
-    document.querySelectorAll(".faq-content").forEach(function(item) {
-      item.style.display = "none";
-    });
-
-    content.style.display = isOpen ? "none" : "block";
-
-  });
-
-});
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
+document.querySelectorAll(".faq-btn").forEach(button=>button.addEventListener("click",()=>button.parentElement.classList.toggle("open")));
 </script>
+
+
 
 </body>
 </html>
