@@ -990,360 +990,394 @@ footer{
  All information is sample content and has not been officially verified.
 </footer>
 
-<script>
-const STORAGE_KEY="elmis_personal_dashboard_v2";
-
-const sections=[
- "general",
- "travel",
- "education",
- "work",
- "skills",
- "applications",
- "certificates",
- "bank"
-];
-
-const editGroups={
- general:["generalGrid","addressGrid"],
- travel:["travelGrid"],
- education:["educationGrid"],
- work:["workGrid"],
- skills:["skillsGrid"],
- applications:["applicationsGrid"],
- certificates:["certificatesGrid"],
- bank:["bankGrid"]
-};
-
-function openTab(id){
- if(!sections.includes(id))return;
-
- sections.forEach(section=>{
-  const panel=document.getElementById(section);
-  const tab=document.getElementById("tab-"+section);
-  const active=section===id;
-
-  panel.classList.toggle("active",active);
-  panel.hidden=!active;
-
-  tab.classList.toggle("active",active);
-  tab.setAttribute("aria-selected",String(active));
-
-  if(active){
-   tab.scrollIntoView({
-    behavior:"smooth",
-    block:"nearest",
-    inline:"center"
-   });
-  }
- });
-
- try{
-  localStorage.setItem("elmis_active_tab",id);
- }catch(e){}
-
- window.scrollTo({
-  top:document.querySelector(".navigation").offsetTop-95,
-  behavior:"smooth"
- });
-}
-
-function getSaved(){
- try{
-  return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
- }catch(e){
-  return {};
- }
-}
-
-function saveAll(){
- const data={};
-
- document.querySelectorAll("[data-key]").forEach(el=>{
-  data[el.dataset.key]=el.textContent.trim();
- });
-
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-  return true;
- }catch(e){
-  alert("Could not save in this browser.");
-  return false;
- }
-}
-
-function restoreAll(){
- const data=getSaved();
-
- document.querySelectorAll("[data-key]").forEach(el=>{
-  if(Object.prototype.hasOwnProperty.call(data,el.dataset.key)){
-   el.textContent=data[el.dataset.key];
-  }
- });
-}
-
-function toggleEdit(section){
- const ids=editGroups[section];
- const button=document.querySelector(
-  "#"+section+" .card-heading .edit-btn"
- );
-
- if(!ids||!button)return;
-
- const editing=button.dataset.editing==="true";
-
- if(!editing){
-
-  ids.forEach(id=>{
-   document.querySelectorAll("#"+id+" [data-key]").forEach(el=>{
-    if(el.querySelector("input"))return;
-
-    const input=document.createElement("input");
-    input.type="text";
-    input.value=el.textContent.trim();
-    input.setAttribute("aria-label",el.dataset.key);
-
-    el.replaceChildren(input);
-   });
-  });
-
-  button.textContent="Save Changes";
-  button.dataset.editing="true";
-
- }else{
-
-  ids.forEach(id=>{
-   document.querySelectorAll("#"+id+" [data-key]").forEach(el=>{
-    const input=el.querySelector("input");
-
-    if(input){
-     el.textContent=input.value.trim()||"Not specified";
-    }
-   });
-  });
-
-  button.textContent="Edit";
-  button.dataset.editing="false";
-
-  if(saveAll()){
-   alert("Sample information saved on this device.");
-  }
- }
-}
-
-function editCurrent(){
- const active=sections.find(id=>
-  document.getElementById(id).classList.contains("active")
- )||"general";
-
- const button=document.querySelector(
-  "#"+active+" .card-heading .edit-btn"
- );
-
- if(button&&button.dataset.editing!=="true"){
-  toggleEdit(active);
- }
-}
-
-function toggleMenu(){
- const navigation=document.querySelector(".navigation");
- navigation.scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
-}
-
-/* KEYBOARD NAVIGATION */
-document.querySelectorAll(".nav-tab").forEach((button,index,all)=>{
- button.addEventListener("keydown",event=>{
-<script>
+<script >
 (() => {
+  "use strict";
+
   const USER_KEY = "user";
-  const PROFILE_KEY = "elmis_personal_dashboard_v2";
+  const STORAGE_KEY = "elmis_personal_dashboard_v2";
   const ACTIVE_KEY = "elmis_active_tab";
-  const sections = [...document.querySelectorAll(".section")];
-  const tabButtons = [...document.querySelectorAll(".tabs button")];
-  const toast = document.getElementById("toast");
 
-  function readJSON(key, fallback){
-    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-    catch { return fallback; }
-  }
+  const readJSON = (key, fallback = {}) => {
+    try {
+      return JSON.parse(localStorage.getItem(key)) || fallback;
+    } catch {
+      return fallback;
+    }
+  };
 
-  const user = readJSON(USER_KEY, null);
-  if(!user || typeof user !== "object"){
+  const originalUser = readJSON(USER_KEY, null);
+
+  if (!originalUser || typeof originalUser !== "object") {
     window.location.replace("index.html");
     return;
   }
 
-  let profile = readJSON(PROFILE_KEY, {});
-  if(!profile || typeof profile !== "object") profile = {};
+  const savedProfile = readJSON(STORAGE_KEY, {});
 
-  function showToast(message){
-    toast.textContent = message;
-    toast.style.display = "block";
-    clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => toast.style.display = "none", 2200);
-  }
+  function splitName(name = "") {
+    const parts = String(name).trim().split(/\s+/).filter(Boolean);
 
-  function splitName(full){
-    const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
     return {
       firstName: parts[0] || "",
-      middleName: parts.length > 2 ? parts.slice(1,-1).join(" ") : "",
-      lastName: parts.length > 1 ? parts[parts.length-1] : ""
+      middleName: parts[1] || "",
+      lastName: parts.slice(2).join(" ") || ""
     };
   }
 
-  const names = splitName(user.name);
-  const fromIndex = {
-    ...names,
-    dob: user.dob || "",
-    gender: user.gender || "",
-    nationality: user.nationality || "Ethiopian (sample)",
-    elmis: user.elmis || "",
-    passport: user.passport || "",
-    phone: user.phone || "",
-    country: user.country || "",
-    visa: user.visa || "",
-    city: user.birth || "",
-    email: user.email || ""
+  const nameParts = splitName(originalUser.name);
+
+  // Index.html መረጃዎችን ወደ Dashboard መቀየር
+  const indexProfile = {
+    ...nameParts,
+
+    birthDate: originalUser.dob || "",
+    gender: originalUser.gender || "",
+    nationality: originalUser.nationality || "Ethiopian",
+
+    phone: originalUser.phone || "",
+    email: originalUser.email || "",
+
+    visaType: originalUser.visa || "",
+    destination: originalUser.country || "",
+
+    age: originalUser.age || "",
+    elmis: originalUser.elmis || "",
+    passport: originalUser.passport || "",
+    placeOfBirth: originalUser.birth || "",
+
+    photo: originalUser.photo || "",
+    doc: originalUser.doc || "",
+    doc2: originalUser.doc2 || ""
   };
 
-  // Values saved by editing this dashboard take priority over index.html.
-  profile = {...fromIndex, ...profile};
+  // የቀድሞ Dashboard መረጃ ካለ እንዲጠበቅ
+  const profile = {
+    ...indexProfile,
+    ...savedProfile
+  };
 
-  function displayValue(value){
-    return value !== undefined && value !== null && String(value).trim() !== "" ? String(value) : "Not specified";
-  }
+  const sections = [
+    "general",
+    "travel",
+    "education",
+    "work",
+    "skills",
+    "applications",
+    "certificates",
+    "bank"
+  ];
 
-  function render(){
-    document.querySelectorAll("[data-key]").forEach(el => {
-      const key = el.dataset.key;
-      el.textContent = displayValue(profile[key]);
-    });
-    const fullName = [profile.firstName,profile.middleName,profile.lastName].filter(Boolean).join(" ");
-    const initials = fullName.split(/\s+/).filter(Boolean).slice(0,2).map(x => x[0]).join("").toUpperCase() || "DU";
-    document.getElementById("avatar").textContent = initials;
-    renderDoc(1, user.doc || "");
-    renderDoc(2, user.doc2 || "");
-  }
+  const editGroups = {};
 
-  function renderDoc(n, url){
-    const img = document.getElementById("docPhoto"+n);
-    const empty = document.getElementById("docEmpty"+n);
-    const input = document.getElementById("docInput"+n);
-    const savedUrl = profile["doc"+n+"Url"] || url || "";
-    input.value = savedUrl;
-    if(savedUrl){
-      img.src = savedUrl;
-      img.hidden = false;
-      empty.hidden = true;
-      img.onerror = () => { img.hidden = true; empty.hidden = false; empty.textContent = "Image URL could not be loaded."; };
-    }else{
-      img.removeAttribute("src");
-      img.hidden = true;
-      empty.hidden = false;
-      empty.innerHTML = "▧<br>No sample document added.";
+  function showValue(value) {
+    if (value === undefined || value === null || value === "") {
+      return "Not provided";
     }
+    return String(value);
   }
 
-  document.querySelectorAll(".edit").forEach(button => {
-    button.addEventListener("click", () => toggleEdit(button));
-  });
+  function renderFields(section) {
+    const grid = document.getElementById(section + "Grid");
+    if (!grid) return;
 
-  function toggleEdit(button){
-    const section = document.getElementById(button.dataset.edit);
-    const editing = button.dataset.mode === "save";
-    if(!editing){
-      section.querySelectorAll("[data-key]").forEach(el => {
-        const key = el.dataset.key;
-        if(el.querySelector("input,textarea")) return;
-        const input = document.createElement("input");
-        input.type = "text";
-        input.value = profile[key] || "";
-        input.dataset.editKey = key;
-        el.textContent = "";
-        el.appendChild(input);
+    grid.querySelectorAll("[data-key]").forEach(element => {
+      const key = element.dataset.key;
+      element.textContent = showValue(profile[key]);
+    });
+
+    editGroups[section] = [
+      ...grid.querySelectorAll("[data-key]")
+    ];
+  }
+
+  function addExtraGeneralFields() {
+    const grid = document.getElementById("generalGrid");
+    if (!grid) return;
+
+    const extraFields = [
+      ["age", "Age"],
+      ["elmis", "E-LMIS ID"],
+      ["passport", "Passport Number"],
+      ["placeOfBirth", "Place of Birth"]
+    ];
+
+    extraFields.forEach(([key, label]) => {
+      if (grid.querySelector(`[data-key="${key}"]`)) return;
+
+      const item = document.createElement("div");
+      item.className = "info-item";
+
+      const heading = document.createElement("span");
+      heading.className = "info-label";
+      heading.textContent = label;
+
+      const value = document.createElement("strong");
+      value.className = "info-value";
+      value.dataset.key = key;
+      value.textContent = showValue(profile[key]);
+
+      item.append(heading, value);
+      grid.appendChild(item);
+    });
+  }
+
+  function updateProfileHeader() {
+    const fullName = [
+      profile.firstName,
+      profile.middleName,
+      profile.lastName
+    ].filter(Boolean).join(" ");
+
+    const nameElement = document.getElementById("profileName");
+    const idElement = document.getElementById("profileId");
+
+    if (nameElement) {
+      nameElement.textContent = fullName || "Personal Profile";
+    }
+
+    if (idElement) {
+      idElement.textContent = profile.elmis
+        ? "E-LMIS ID: " + profile.elmis
+        : "E-LMIS ID: Not provided";
+    }
+
+    const photo = profile.photo;
+
+    if (photo) {
+      const avatar = document.getElementById("profileAvatar");
+      if (avatar) {
+        avatar.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = photo;
+        img.alt = "Profile Photo";
+        img.onerror = () => {
+          avatar.textContent = "👤";
+        };
+        avatar.appendChild(img);
+      }
+
+      document.querySelectorAll(".header-avatar").forEach(avatar => {
+        avatar.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = photo;
+        img.alt = "Profile Photo";
+        avatar.appendChild(img);
       });
-      button.textContent = "Save";
-      button.dataset.mode = "save";
-      return;
-    }
-
-    section.querySelectorAll("[data-edit-key]").forEach(input => {
-      profile[input.dataset.editKey] = input.value.trim();
-    });
-    saveProfile();
-    render();
-    button.textContent = "Edit";
-    delete button.dataset.mode;
-    showToast("Changes saved in this browser.");
-  }
-
-  function saveProfile(){
-    try{
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-      // Keep the shared index record updated too, without deleting its other fields.
-      const latestUser = readJSON(USER_KEY, {}) || {};
-      const fullName = [profile.firstName,profile.middleName,profile.lastName].filter(Boolean).join(" ");
-      latestUser.name = fullName || latestUser.name || "";
-      latestUser.dob = profile.dob || "";
-      latestUser.gender = profile.gender || "";
-      latestUser.nationality = profile.nationality || "";
-      latestUser.elmis = profile.elmis || "";
-      latestUser.passport = profile.passport || "";
-      latestUser.phone = profile.phone || "";
-      latestUser.birth = profile.city || "";
-      latestUser.visa = profile.visa || "";
-      latestUser.country = profile.country || "";
-      latestUser.doc = profile.doc1Url || latestUser.doc || "";
-      latestUser.doc2 = profile.doc2Url || latestUser.doc2 || "";
-      localStorage.setItem(USER_KEY, JSON.stringify(latestUser));
-    }catch(e){
-      showToast("Unable to save. Browser storage may be full.");
     }
   }
 
-  [1,2].forEach(n => {
-    document.getElementById("docInput"+n).addEventListener("change", e => {
-      profile["doc"+n+"Url"] = e.target.value.trim();
-      saveProfile();
-      renderDoc(n, user["doc"+n] || "");
-      showToast("Document image link saved.");
-    });
-  });
+  function loadTravelDocuments() {
+    const documents = [profile.doc, profile.doc2];
 
-  function activate(index){
-    index = Math.max(0, Math.min(sections.length-1,index));
-    sections.forEach((s,i) => s.classList.toggle("active", i===index));
-    tabButtons.forEach((b,i) => b.classList.toggle("active", i===index));
-    document.getElementById("counter").textContent =
-      `SECTION ${String(index+1).padStart(2,"0")} / ${String(sections.length).padStart(2,"0")}`;
-    document.getElementById("prevBtn").disabled = index===0;
-    document.getElementById("nextBtn").textContent = index===sections.length-1 ? "Back to General" : "Next →";
-    localStorage.setItem(ACTIVE_KEY, String(index));
-    window.scrollTo({top:0,behavior:"smooth"});
+    document.querySelectorAll(".document").forEach((box, index) => {
+      const imageURL = documents[index];
+      if (!imageURL) return;
+
+      box.querySelector("img")?.remove();
+
+      const img = document.createElement("img");
+      img.src = imageURL;
+      img.alt = "Travel Document";
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "cover";
+      img.onerror = () => img.remove();
+
+      box.prepend(img);
+    });
   }
 
-  tabButtons.forEach((button,i) => button.addEventListener("click", () => activate(i)));
-  document.getElementById("prevBtn").addEventListener("click", () => {
-    const i = sections.findIndex(s => s.classList.contains("active"));
-    activate(i<=0 ? 0 : i-1);
-  });
-  document.getElementById("nextBtn").addEventListener("click", () => {
-    const i = sections.findIndex(s => s.classList.contains("active"));
-    activate(i===sections.length-1 ? 0 : i+1);
-  });
-  document.getElementById("menuBtn").addEventListener("click", () => {
-    document.getElementById("tabs").scrollIntoView({behavior:"smooth",block:"start"});
-  });
+  function updateTravelRoute() {
+    const airports = document.querySelectorAll(".airport");
 
-  render();
-  const initial = Number(localStorage.getItem(ACTIVE_KEY) || 0);
-  activate(Number.isInteger(initial) ? initial : 0);
+    if (airports.length >= 2) {
+      const departure =
+        profile.departure || profile.departureCountry || "Departure";
+
+      const arrival =
+        profile.arrival || profile.destination || "Destination";
+
+      airports[0].textContent = departure;
+      airports[1].textContent = arrival;
+    }
+  }
+
+  function loadGeneralInformation() {
+    addExtraGeneralFields();
+    renderFields("general");
+  }
+
+  function loadTravelInformation() {
+    renderFields("travel");
+    loadTravelDocuments();
+    updateTravelRoute();
+  }
+
+  function loadEducationInformation() {
+    renderFields("education");
+  }
+
+  function loadWorkInformation() {
+    renderFields("work");
+  }
+
+  function loadSkillsInformation() {
+    renderFields("skills");
+  }
+
+  function loadApplicationsInformation() {
+    renderFields("applications");
+  }
+
+  function loadCertificatesInformation() {
+    renderFields("certificates");
+  }
+
+  function loadBankInformation() {
+    renderFields("bank");
+  }
+
+  function loadAllSections() {
+    loadGeneralInformation();
+    loadTravelInformation();
+    loadEducationInformation();
+    loadWorkInformation();
+    loadSkillsInformation();
+    loadApplicationsInformation();
+    loadCertificatesInformation();
+    loadBankInformation();
+
+    updateProfileHeader();
+  }
+
+  function saveAll() {
+    const updated = { ...profile };
+
+    document.querySelectorAll("[data-key]").forEach(element => {
+      const key = element.dataset.key;
+      if (!key) return;
+
+      if (element.isContentEditable) {
+        updated[key] = element.textContent.trim();
+      }
+    });
+
+    Object.assign(profile, updated);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+
+    // Index.html ичиндеги баштапкы маалыматтарды сактоо
+    const user = {
+      ...originalUser,
+      name: [
+        profile.firstName,
+        profile.middleName,
+        profile.lastName
+      ].filter(Boolean).join(" "),
+      dob: profile.birthDate || originalUser.dob || "",
+      gender: profile.gender || originalUser.gender || "",
+      phone: profile.phone || originalUser.phone || "",
+      email: profile.email || originalUser.email || "",
+      visa: profile.visaType || originalUser.visa || "",
+      country: profile.destination || originalUser.country || "",
+      photo: profile.photo || originalUser.photo || ""
+    };
+
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+  }
+
+  function toggleEdit(section) {
+    const panel = document.getElementById(section);
+    if (!panel) return;
+
+    const fields = panel.querySelectorAll("[data-key]");
+    const currentlyEditing = panel.classList.toggle("editing");
+
+    fields.forEach(field => {
+      field.contentEditable = currentlyEditing ? "true" : "false";
+      field.classList.toggle("editable", currentlyEditing);
+    });
+
+    if (!currentlyEditing) {
+      saveAll();
+      showToast("Changes saved successfully");
+    }
+  }
+
+  function editCurrent() {
+    const activePanel = document.querySelector(".panel.active");
+    if (!activePanel) return;
+
+    const section = activePanel.id;
+    toggleEdit(section);
+  }
+
+  function openTab(section) {
+    if (!sections.includes(section)) return;
+
+    sections.forEach(name => {
+      document.getElementById(name)?.classList.toggle(
+        "active",
+        name === section
+      );
+
+      document.getElementById("tab-" + name)?.classList.toggle(
+        "active",
+        name === section
+      );
+    });
+
+    localStorage.setItem(ACTIVE_KEY, section);
+  }
+
+  function toggleMenu() {
+    document.querySelector(".sidebar")?.classList.toggle("open");
+  }
+
+  function showToast(message) {
+    let toast = document.getElementById("toast");
+
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "toast";
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => toast.classList.remove("show"), 2500);
+  }
+
+  // የHTML ውስጥ onclick ተግባራት
+  window.toggleEdit = toggleEdit;
+  window.editCurrent = editCurrent;
+  window.toggleMenu = toggleMenu;
+  window.openTab = openTab;
+
+  function initializeDashboard() {
+    loadAllSections();
+
+    const activeTab = localStorage.getItem(ACTIVE_KEY);
+    openTab(sections.includes(activeTab) ? activeTab : "general");
+
+    // የአሮጌ ዳሽቦርድ የቁልፍ አቋራጭ
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        document.querySelector(".sidebar")?.classList.remove("open");
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeDashboard);
+  } else {
+    initializeDashboard();
+  }
 })();
-</script>
+
+  </script>
 
 </body>
 </html>
