@@ -1048,68 +1048,256 @@ button:focus-visible,a:focus-visible{
 
   </div>
 </footer>
-<script>
+
+
 "use strict";
+
+/* =================================
+   DEMO USER DATA
+================================= */
+
 const users = {
   "123456": {
-    name:"Sample User",
-    gender:"Not specified", age:"Not specified", dob:"Not specified",
-    nationality:"Ethiopian (sample)", elmis:"DEMO-000001",
-    nationalId:"SAMPLE-ID-0000", passport:"SAMPLE-PASSPORT",
-    phone:"Sample phone", email:"sample@example.com", maritalStatus:"Not specified",
-    region:"Not specified", city:"Not specified", zone:"Not specified",
-    woreda:"Not specified", kebele:"Not specified", postalCode:"Not specified",
-    birth:"Sample City", visa:"Work Visa (sample)", visaType:"Work Visa (sample)",
-    visaNumber:"SAMPLE-VISA-0000", country:"Kuwait (sample)",
-    departureCountry:"Ethiopia (sample)", departure:"Addis Ababa (ADD)",
-    destination:"Kuwait (sample)", arrival:"Kuwait International (KWI)",
-    travelDate:"Not specified", flight:"Not specified",
-    travelStatus:"Sample only — not verified",
-    educationLevel:"Not entered", school:"Not entered", institution:"Not entered",
-    fieldOfStudy:"Not entered", qualification:"Not entered", educationStart:"Not entered",
-    graduationYear:"Not entered", educationCountry:"Not entered", grade:"Not entered",
-    company:"Not entered", jobTitle:"Not entered", employmentType:"Not entered",
-    workLocation:"Not entered", workStart:"Not entered", workEnd:"Not entered",
-    responsibilities:"Not entered", primarySkill:"Not entered", additionalSkills:"Not entered",
-    languages:"Not entered", trainingCourse:"Not entered", trainingCenter:"Not entered",
-    trainingDate:"Not entered", trainingCertificate:"Not entered",
-    applicationRef:"DEMO-APP-000", applicationJob:"Not entered", employer:"Not entered",
-    applicationCountry:"Not entered", applicationDate:"Not entered",
-    applicationStatus:"Sample — not submitted",
-    certificateName:"Not entered", certificateIssuer:"Not entered",
-    certificateNumber:"SAMPLE-CERT-000", certificateDate:"Not entered",
-    certificateExpiry:"Not entered", certificateStatus:"Demo only — not verified",
-    bankName:"Sample Bank", accountHolder:"Sample Account Holder",
-    accountNumber:"DEMO-000000", branch:"Sample Branch",
-    accountType:"Sample account", bankCode:"Not entered",
-    photo:"", doc:"", doc2:""
+    name: "Sample User",
+    gender: "Not specified",
+    age: "Not specified",
+    dob: "Not specified",
+    nationality: "Ethiopian (sample)",
+    elmis: "DEMO-000001",
+    nationalId: "SAMPLE-ID-0000",
+    passport: "SAMPLE-PASSPORT",
+    phone: "Sample phone",
+    email: "sample@example.com",
+
+    maritalStatus: "Not specified",
+    region: "Not specified",
+    city: "Not specified",
+    zone: "Not specified",
+    woreda: "Not specified",
+    kebele: "Not specified",
+    postalCode: "Not specified",
+    birth: "Sample City",
+
+    visa: "Work Visa (sample)",
+    visaType: "Work Visa (sample)",
+    visaNumber: "SAMPLE-VISA-0000",
+    country: "Kuwait (sample)",
+
+    departureCountry: "Ethiopia (sample)",
+    departure: "Addis Ababa (ADD)",
+    destination: "Kuwait (sample)",
+    arrival: "Kuwait International (KWI)",
+    travelDate: "Not specified",
+    flight: "Not specified",
+    travelStatus: "Sample only — not verified",
+
+    educationLevel: "Not entered",
+    school: "Not entered",
+    institution: "Not entered",
+    fieldOfStudy: "Not entered",
+    qualification: "Not entered",
+    educationStart: "Not entered",
+    graduationYear: "Not entered",
+    educationCountry: "Not entered",
+    grade: "Not entered",
+
+    company: "Not entered",
+    jobTitle: "Not entered",
+    employmentType: "Not entered",
+    workLocation: "Not entered",
+    workStart: "Not entered",
+    workEnd: "Not entered",
+    responsibilities: "Not entered",
+
+    primarySkill: "Not entered",
+    additionalSkills: "Not entered",
+    languages: "Not entered",
+    trainingCourse: "Not entered",
+    trainingCenter: "Not entered",
+    trainingDate: "Not entered",
+    trainingCertificate: "Not entered",
+
+    applicationRef: "DEMO-APP-000",
+    applicationJob: "Not entered",
+    employer: "Not entered",
+    applicationCountry: "Not entered",
+    applicationDate: "Not entered",
+    applicationStatus: "Sample — not submitted",
+
+    certificateName: "Not entered",
+    certificateIssuer: "Not entered",
+    certificateNumber: "SAMPLE-CERT-000",
+    certificateDate: "Not entered",
+    certificateExpiry: "Not entered",
+    certificateStatus: "Demo only — not verified",
+
+    bankName: "Sample Bank",
+    accountHolder: "Sample Account Holder",
+    accountNumber: "DEMO-000000",
+    branch: "Sample Branch",
+    accountType: "Sample account",
+    bankCode: "Not entered",
+
+    photo: "",
+    doc: "",
+    doc2: ""
   }
 };
-const form=document.getElementById("accessForm");
-const codeInput=document.getElementById("code");
-const message=document.getElementById("message");
-codeInput.addEventListener("input",()=>{codeInput.value=codeInput.value.replace(/\D/g,"").slice(0,6)});
-form.addEventListener("submit",event=>{
-  event.preventDefault();
-  const code=codeInput.value.trim();
-  message.style.color="#c0392b";
-  if(!/^\d{6}$/.test(code)){message.textContent="Please enter a valid six-digit code.";return;}
-  const record=users[code];
-  if(!record){message.textContent="This demo code was not found.";return;}
-  try{
-    localStorage.setItem("user",JSON.stringify(record));
-    localStorage.setItem("vcode",code);
-    localStorage.removeItem("elmis_personal_dashboard_v2");
-    localStorage.setItem("elmis_active_tab","general");
-    message.style.color="#16834b";
-    message.textContent="Code accepted. Opening the sample dashboard…";
-    window.location.href="personal.html";
-  }catch(error){message.textContent="Could not save demo data in this browser.";}
-});
-document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
-document.querySelectorAll(".faq-btn").forEach(button=>button.addEventListener("click",()=>button.parentElement.classList.toggle("open")));
-</script>
 
+
+/* =================================
+   ELEMENTS
+================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const form = document.getElementById("accessForm");
+  const codeInput = document.getElementById("code");
+  const message = document.getElementById("message");
+
+
+  /* =================================
+     CODE INPUT
+  ================================= */
+
+  if (codeInput) {
+    codeInput.setAttribute("maxlength", "6");
+    codeInput.setAttribute("inputmode", "numeric");
+
+    codeInput.addEventListener("input", () => {
+      codeInput.value = codeInput.value
+        .replace(/\D/g, "")
+        .slice(0, 6);
+    });
+  }
+
+
+  /* =================================
+     LOGIN / DASHBOARD REDIRECT
+  ================================= */
+
+  if (form && codeInput && message) {
+
+    form.addEventListener("submit", (event) => {
+
+      event.preventDefault();
+
+      const code = codeInput.value.trim();
+
+      message.style.color = "#dc2626";
+      message.textContent = "";
+
+      if (!/^\d{6}$/.test(code)) {
+        message.textContent =
+          "Please enter a valid six-digit code.";
+        return;
+      }
+
+      const record = users[code];
+
+      if (!record) {
+        message.textContent =
+          "This demo code was not found.";
+        return;
+      }
+
+      try {
+
+        // Save demo information
+        localStorage.setItem(
+          "user",
+          JSON.stringify(record)
+        );
+
+        // Save entered code
+        localStorage.setItem(
+          "vcode",
+          code
+        );
+
+        // Clear old dashboard information
+        localStorage.removeItem(
+          "elmis_personal_dashboard_v2"
+        );
+
+        // Open general dashboard tab
+        localStorage.setItem(
+          "elmis_active_tab",
+          "general"
+        );
+
+        message.style.color = "#15803d";
+        message.textContent =
+          "Demo code accepted. Opening dashboard...";
+
+        // Redirect to personal.html
+        setTimeout(() => {
+          window.location.href = "./personal.html";
+        }, 500);
+
+      } catch (error) {
+
+        console.error("Storage error:", error);
+
+        message.style.color = "#dc2626";
+        message.textContent =
+          "Unable to save data in this browser.";
+
+      }
+
+    });
+
+  } else {
+
+    console.error(
+      "Login elements missing. Check accessForm, code and message IDs."
+    );
+
+  }
+
+
+  /* =================================
+     FAQ ACCORDION
+  ================================= */
+
+  document.querySelectorAll(".faq-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const item = button.closest(".faq-item");
+
+      if (item) {
+        item.classList.toggle("open");
+      }
+
+    });
+
+  });
+
+
+  /* =================================
+     OPTIONAL MOBILE MENU
+  ================================= */
+
+  const menuBtn = document.getElementById("menuBtn");
+  const mainNav = document.getElementById("mainNav");
+
+  if (menuBtn && mainNav) {
+
+    menuBtn.addEventListener("click", () => {
+
+      mainNav.classList.toggle("active");
+
+      menuBtn.setAttribute(
+        "aria-expanded",
+        mainNav.classList.contains("active") ? "true" : "false"
+      );
+
+    });
+
+  }
+
+});
 
 
 </body>
