@@ -960,17 +960,31 @@ button:focus-visible,a:focus-visible{
   <h2>Enter Your 6-Digit Code</h2>
   <p class="am">ኮድ አስገባ</p>
 
-  <input type="number" id="code" placeholder="Enter 6-digit number" inputmode="numeric">
+  <form id="accessForm">
 
-  <button onclick="checkCode()">Submit</button>
-  <p id="msg"></p>
+    <input
+      type="text"
+      id="code"
+      placeholder="Enter 6-digit number"
+      inputmode="numeric"
+      maxlength="6"
+      autocomplete="off"
+      required
+    >
+
+    <button type="submit" id="submitBtn">Submit</button>
+
+  </form>
+
+  <p id="message"></p>
 
   <div class="contact-box">
     <div class="left">
       <h3>The Ministry<br>of Labor &amp; Skills</h3>
     </div>
     <div class="right">
-      <a href="https://api.whatsapp.com/send?phone=251116671792&amp;text=Hello%20I%20need%20help" class="contact-btn" target="_blank" rel="noopener">
+      <a href="https://api.whatsapp.com/send?phone=251116671792"
+         class="contact-btn" target="_blank" rel="noopener">
         WhatsApp
       </a>
     </div>
