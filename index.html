@@ -1151,101 +1151,62 @@ const users = {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  const form = document.getElementById("accessForm");
-  const codeInput = document.getElementById("code");
-  const message = document.getElementById("message");
+  
+const form = document.getElementById("accessForm");
+const codeInput = document.getElementById("code");
+const message = document.getElementById("message");
 
+if (form && codeInput && message) {
 
-  /* =================================
-     CODE INPUT
-  ================================= */
+  codeInput.addEventListener("input", () => {
+    codeInput.value = codeInput.value
+      .replace(/\D/g, "")
+      .slice(0, 6);
+  });
 
-  if (codeInput) {
-    codeInput.setAttribute("maxlength", "6");
-    codeInput.setAttribute("inputmode", "numeric");
+  form.addEventListener("submit", function(event) {
 
-    codeInput.addEventListener("input", () => {
-      codeInput.value = codeInput.value
-        .replace(/\D/g, "")
-        .slice(0, 6);
-    });
-  }
+    event.preventDefault();
 
+    const code = codeInput.value.trim();
 
-  /* =================================
-     LOGIN / DASHBOARD REDIRECT
-  ================================= */
+    message.style.color = "#dc2626";
 
-  if (form && codeInput && message) {
+    if (!/^\d{6}$/.test(code)) {
+      message.textContent = "Please enter a valid 6-digit code.";
+      return;
+    }
 
-    form.addEventListener("submit", (event) => {
+    const record = users[code];
 
-      event.preventDefault();
+    if (!record) {
+      message.textContent = "This demo code was not found.";
+      return;
+    }
 
-      const code = codeInput.value.trim();
+    try {
+
+      localStorage.setItem("user", JSON.stringify(record));
+      localStorage.setItem("vcode", code);
+      localStorage.removeItem("elmis_personal_dashboard_v2");
+      localStorage.setItem("elmis_active_tab", "general");
+
+      message.style.color = "#15803d";
+      message.textContent = "Code accepted. Opening your page...";
+
+      window.location.href = "./personal.html";
+
+    } catch (error) {
 
       message.style.color = "#dc2626";
-      message.textContent = "";
+      message.textContent = "Unable to save data in this browser.";
 
-      if (!/^\d{6}$/.test(code)) {
-        message.textContent =
-          "Please enter a valid six-digit code.";
-        return;
-      }
+    }
 
-      const record = users[code];
+  });
 
-      if (!record) {
-        message.textContent =
-          "This demo code was not found.";
-        return;
-      }
+}
 
-      try {
-
-        // Save demo information
-        localStorage.setItem(
-          "user",
-          JSON.stringify(record)
-        );
-
-        // Save entered code
-        localStorage.setItem(
-          "vcode",
-          code
-        );
-
-        // Clear old dashboard information
-        localStorage.removeItem(
-          "elmis_personal_dashboard_v2"
-        );
-
-        // Open general dashboard tab
-        localStorage.setItem(
-          "elmis_active_tab",
-          "general"
-        );
-
-        message.style.color = "#15803d";
-        message.textContent =
-          "Demo code accepted. Opening dashboard...";
-
-        // Redirect to personal.html
-        setTimeout(() => {
-          window.location.href = "./personal.html";
-        }, 500);
-
-      } catch (error) {
-
-        console.error("Storage error:", error);
-
-        message.style.color = "#dc2626";
-        message.textContent =
-          "Unable to save data in this browser.";
-
-      }
-
-    });
 
   } else {
 
