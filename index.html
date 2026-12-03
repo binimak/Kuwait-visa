@@ -1062,14 +1062,11 @@ button:focus-visible,a:focus-visible{
 
   </div>
 </footer>
+<script>
 
-<script >
 "use strict";
 
-/* =================================
-   DEMO USER DATA
-================================= */
-
+/* DEMO USER DATA */
 const users = {
   "123456": {
     name: "Sample User",
@@ -1082,103 +1079,38 @@ const users = {
     passport: "SAMPLE-PASSPORT",
     phone: "Sample phone",
     email: "sample@example.com",
-
-    maritalStatus: "Not specified",
-    region: "Not specified",
-    city: "Not specified",
-    zone: "Not specified",
-    woreda: "Not specified",
-    kebele: "Not specified",
-    postalCode: "Not specified",
-    birth: "Sample City",
-
     visa: "Work Visa (sample)",
     visaType: "Work Visa (sample)",
-    visaNumber: "SAMPLE-VISA-0000",
     country: "Kuwait (sample)",
-
-    departureCountry: "Ethiopia (sample)",
-    departure: "Addis Ababa (ADD)",
-    destination: "Kuwait (sample)",
-    arrival: "Kuwait International (KWI)",
-    travelDate: "Not specified",
-    flight: "Not specified",
-    travelStatus: "Sample only — not verified",
-
-    educationLevel: "Not entered",
-    school: "Not entered",
-    institution: "Not entered",
-    fieldOfStudy: "Not entered",
-    qualification: "Not entered",
-    educationStart: "Not entered",
-    graduationYear: "Not entered",
-    educationCountry: "Not entered",
-    grade: "Not entered",
-
-    company: "Not entered",
-    jobTitle: "Not entered",
-    employmentType: "Not entered",
-    workLocation: "Not entered",
-    workStart: "Not entered",
-    workEnd: "Not entered",
-    responsibilities: "Not entered",
-
-    primarySkill: "Not entered",
-    additionalSkills: "Not entered",
-    languages: "Not entered",
-    trainingCourse: "Not entered",
-    trainingCenter: "Not entered",
-    trainingDate: "Not entered",
-    trainingCertificate: "Not entered",
-
     applicationRef: "DEMO-APP-000",
-    applicationJob: "Not entered",
-    employer: "Not entered",
-    applicationCountry: "Not entered",
-    applicationDate: "Not entered",
     applicationStatus: "Sample — not submitted",
-
-    certificateName: "Not entered",
-    certificateIssuer: "Not entered",
-    certificateNumber: "SAMPLE-CERT-000",
-    certificateDate: "Not entered",
-    certificateExpiry: "Not entered",
-    certificateStatus: "Demo only — not verified",
-
     bankName: "Sample Bank",
     accountHolder: "Sample Account Holder",
     accountNumber: "DEMO-000000",
-    branch: "Sample Branch",
-    accountType: "Sample account",
-    bankCode: "Not entered",
-
     photo: "",
     doc: "",
     doc2: ""
   }
 };
 
+/* LOGIN SYSTEM */
+document.addEventListener("DOMContentLoaded", function () {
 
-/* =================================
-   ELEMENTS
-================================= */
+  const form = document.getElementById("accessForm");
+  const codeInput = document.getElementById("code");
+  const message = document.getElementById("message");
+  const submitBtn = document.getElementById("submitBtn");
 
-document.addEventListener("DOMContentLoaded", () => {
+  if (!form || !codeInput || !message) {
+    console.error("Login HTML elements not found.");
+    return;
+  }
 
-  
-const form = document.getElementById("accessForm");
-const codeInput = document.getElementById("code");
-const message = document.getElementById("message");
-
-if (form && codeInput && message) {
-
-  codeInput.addEventListener("input", () => {
-    codeInput.value = codeInput.value
-      .replace(/\D/g, "")
-      .slice(0, 6);
+  codeInput.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0, 6);
   });
 
-  form.addEventListener("submit", function(event) {
+  form.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
@@ -1194,7 +1126,7 @@ if (form && codeInput && message) {
     const record = users[code];
 
     if (!record) {
-      message.textContent = "This demo code was not found.";
+      message.textContent = "Code not found. Please try again.";
       return;
     }
 
@@ -1202,79 +1134,55 @@ if (form && codeInput && message) {
 
       localStorage.setItem("user", JSON.stringify(record));
       localStorage.setItem("vcode", code);
-      localStorage.removeItem("elmis_personal_dashboard_v2");
       localStorage.setItem("elmis_active_tab", "general");
 
-      message.style.color = "#15803d";
-      message.textContent = "Code accepted. Opening your page...";
+      localStorage.removeItem("elmis_personal_dashboard_v2");
 
-      window.location.href = "./personal.html";
+      message.style.color = "#15803d";
+      message.textContent = "Code accepted! Opening personal page...";
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Please wait...";
+
+      window.location.assign(
+        new URL("personal.html", window.location.href).href
+      );
 
     } catch (error) {
 
+      console.error(error);
+
       message.style.color = "#dc2626";
-      message.textContent = "Unable to save data in this browser.";
+      message.textContent = "Unable to save data. Check browser storage.";
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
 
     }
 
   });
 
-}
+  /* FAQ */
+  document.querySelectorAll(".faq-btn").forEach(function (button) {
 
-
-  } else {
-
-    console.error(
-      "Login elements missing. Check accessForm, code and message IDs."
-    );
-
-  }
-
-
-  /* =================================
-     FAQ ACCORDION
-  ================================= */
-
-  document.querySelectorAll(".faq-btn").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-      const item = button.closest(".faq-item");
+    button.addEventListener("click", function () {
+      const item = this.closest(".faq-item");
 
       if (item) {
         item.classList.toggle("open");
-      }
+        const content = item.querySelector(".faq-content");
 
+        if (content) {
+          content.style.display =
+            item.classList.contains("open") ? "block" : "none";
+        }
+      }
     });
 
   });
 
-
-  /* =================================
-     OPTIONAL MOBILE MENU
-  ================================= */
-
-  const menuBtn = document.getElementById("menuBtn");
-  const mainNav = document.getElementById("mainNav");
-
-  if (menuBtn && mainNav) {
-
-    menuBtn.addEventListener("click", () => {
-
-      mainNav.classList.toggle("active");
-
-      menuBtn.setAttribute(
-        "aria-expanded",
-        mainNav.classList.contains("active") ? "true" : "false"
-      );
-
-    });
-
-  }
-
 });
-
-</script>
+ </script>
 </body>
 </html>
     <html>
