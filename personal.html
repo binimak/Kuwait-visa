@@ -365,9 +365,35 @@ const initials = fullName
   .map(word => word[0].toUpperCase())
   .join("") || "U";
 
-// Top-right account icon keeps initials
+// Top-right account photo
 document.querySelectorAll(".account").forEach(element => {
-  element.textContent = initials;
+  element.replaceChildren();
+
+  element.style.overflow = "hidden";
+  element.style.padding = "0";
+  element.style.background = "#f8fafb";
+
+  if (user.photo && user.photo.trim() !== "") {
+    const img = document.createElement("img");
+
+    img.src = user.photo;
+    img.alt = "Profile Photo";
+
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "cover";
+    img.style.display = "block";
+    img.style.borderRadius = "50%";
+
+    img.onerror = function () {
+      element.replaceChildren();
+      element.textContent = initials;
+    };
+
+    element.appendChild(img);
+  } else {
+    element.textContent = initials;
+  }
 });
 
 // Main profile avatar displays the photo
