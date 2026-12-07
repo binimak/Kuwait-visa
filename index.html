@@ -1063,10 +1063,12 @@ button:focus-visible,a:focus-visible{
   </div>
 </footer>
 <script>
-
 "use strict";
 
-/* DEMO USER DATA */
+/* =========================================
+   DEMO USER DATA
+   ========================================= */
+
 const users = {
   "123456": {
     name: "Sample User",
@@ -1093,7 +1095,21 @@ const users = {
   }
 };
 
-/* LOGIN SYSTEM */
+/* =========================================
+   STORAGE KEYS
+   Keep compatible with personal.html
+   ========================================= */
+
+const STORAGE = {
+  user: "user",
+  code: "vcode",
+  activeTab: "elmis_active_tab"
+};
+
+/* =========================================
+   LOGIN SYSTEM
+   ========================================= */
+
 document.addEventListener("DOMContentLoaded", function () {
 
   const form = document.getElementById("accessForm");
@@ -1106,10 +1122,15 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
+  // Numeric input only
+  codeInput.setAttribute("maxlength", "6");
+  codeInput.setAttribute("inputmode", "numeric");
+
   codeInput.addEventListener("input", function () {
     this.value = this.value.replace(/\D/g, "").slice(0, 6);
   });
 
+  // Login submission
   form.addEventListener("submit", function (event) {
 
     event.preventDefault();
@@ -1117,6 +1138,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const code = codeInput.value.trim();
 
     message.style.color = "#dc2626";
+    message.textContent = "";
 
     if (!/^\d{6}$/.test(code)) {
       message.textContent = "Please enter a valid 6-digit code.";
@@ -1127,62 +1149,87 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!record) {
       message.textContent = "Code not found. Please try again.";
+      codeInput.focus();
       return;
     }
 
     try {
 
-      localStorage.setItem("user", JSON.stringify(record));
-      localStorage.setItem("vcode", code);
-      localStorage.setItem("elmis_active_tab", "general");
+      // Save user data for personal.html
+      localStorage.setItem(
+        STORAGE.user,
+        JSON.stringify(record)
+      );
 
-      localStorage.removeItem("elmis_personal_dashboard_v2");
+      localStorage.setItem(
+        STORAGE.code,
+        code
+      );
+
+      localStorage.setItem(
+        STORAGE.activeTab,
+        "general"
+      );
 
       message.style.color = "#15803d";
-      message.textContent = "Code accepted! Opening personal page...";
+      message.textContent =
+        "Code accepted! Opening personal dashboard...";
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Please wait...";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Please wait...";
+      }
 
-      window.location.assign(
-        new URL("personal.html", window.location.href).href
-      );
+      // Open personal dashboard
+      window.location.href = new URL(
+        "personal.html",
+        window.location.href
+      ).href;
 
     } catch (error) {
 
-      console.error(error);
+      console.error("Login storage error:", error);
 
       message.style.color = "#dc2626";
-      message.textContent = "Unable to save data. Check browser storage.";
+      message.textContent =
+        "Unable to save data. Please check browser storage.";
 
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
 
     }
 
   });
 
-  /* FAQ */
+  /* =========================================
+     FAQ ACCORDION
+     ========================================= */
+
   document.querySelectorAll(".faq-btn").forEach(function (button) {
 
     button.addEventListener("click", function () {
+
       const item = this.closest(".faq-item");
 
-      if (item) {
-        item.classList.toggle("open");
-        const content = item.querySelector(".faq-content");
+      if (!item) return;
 
-        if (content) {
-          content.style.display =
-            item.classList.contains("open") ? "block" : "none";
-        }
+      item.classList.toggle("open");
+
+      const content = item.querySelector(".faq-content");
+
+      if (content) {
+        content.style.display =
+          item.classList.contains("open") ? "block" : "none";
       }
+
     });
 
   });
 
 });
- </script>
+</script>
 </body>
 </html>
     <html>
