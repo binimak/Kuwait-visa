@@ -356,17 +356,51 @@ if (user) {
       getValue(user.elmis, user.personalId, user.nationalId);
   }
 
-  // Avatar initials
-  const initials = fullName
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map(word => word[0].toUpperCase())
-    .join("");
 
-  document.querySelectorAll(".account, .avatar").forEach(element => {
-    element.textContent = initials || "U";
-  });
+// Profile photo and initials
+const initials = fullName
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map(word => word[0].toUpperCase())
+  .join("") || "U";
+
+// Top-right account icon keeps initials
+document.querySelectorAll(".account").forEach(element => {
+  element.textContent = initials;
+});
+
+// Main profile avatar displays the photo
+document.querySelectorAll(".avatar").forEach(element => {
+  element.replaceChildren();
+
+  element.style.overflow = "hidden";
+  element.style.padding = "0";
+
+  if (user.photo && user.photo.trim() !== "") {
+    const img = document.createElement("img");
+
+    img.src = user.photo;
+    img.alt = "Profile Photo";
+
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "cover";
+    img.style.display = "block";
+    img.style.borderRadius = "inherit";
+
+    img.onerror = function () {
+      element.replaceChildren();
+      element.textContent = initials;
+      element.style.padding = "";
+    };
+
+    element.appendChild(img);
+  } else {
+    element.textContent = initials;
+  }
+});
+
 
   // Edit form
   setText("editTitle", "Edit Profile");
