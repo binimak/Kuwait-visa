@@ -41,13 +41,32 @@ main{width:100%;max-width:1120px;margin:0 auto;padding:22px 26px 45px}
 .row b{font-size:16px}.row small{display:block;color:var(--muted);margin-top:4px}
 .tag{font-size:12px;color:#46657b;background:#edf3f7;padding:5px 10px;border-radius:30px;height:max-content}
 footer{text-align:center;color:#84919c;font-size:11px;padding:20px}
-.modal{display:none;position:fixed;inset:0;background:#10263c88;z-index:10;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}.dialog{background:white;width:min(540px,100%);border-radius:18px;padding:24px;max-height:90vh;overflow:auto}
-.dialog h2{margin:0 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-.formgrid label{font-size:13px;color:#68798a}.formgrid input{display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #dce4ea;border-radius:9px;font-size:15px}
-.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
-.dialog-actions button{padding:10px 16px;border-radius:9px;border:1px solid #dbe3e9;background:white;color:#345b77;font-weight:700}
+/* Edit Profile modal — mobile layout follows the supplied E-LMIS reference */
+.modal{display:none;position:fixed;inset:0;background:rgba(21,31,43,.56);z-index:1000;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.dialog{background:#fff;width:min(650px,100%);max-height:calc(100dvh - 24px);border-radius:27px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 60px rgba(0,0,0,.22);padding:0}
+.dialog-header{padding:25px 36px 22px;border-bottom:1px solid #e3e7eb;flex:0 0 auto;background:#fff}
+.dialog h2{margin:0;color:#202a36;font-size:25px;line-height:1.35;font-weight:700;letter-spacing:-.5px}
+.form-scroll{padding:34px 37px 24px;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto}
+.formgrid{display:grid;grid-template-columns:1fr;gap:25px;margin:0}
+.formgrid label{display:block;color:#718091;font-size:17px;line-height:1.45;font-weight:600}
+.formgrid input,.formgrid select{display:block;width:100%;height:69px;padding:0 22px;margin-top:8px;border:1px solid #dfe4e8;border-radius:16px;background:#fff;color:#252f3b;font:400 22px 'Poppins',Arial,sans-serif;outline:none;box-shadow:0 1px 2px rgba(0,0,0,.015)}
+.formgrid input:focus,.formgrid select:focus{border-color:#6d91aa;box-shadow:0 0 0 3px rgba(49,91,120,.10)}
+.formgrid input[type=date]{background:#f0f1f2;color:#2b3540}
+.dialog-actions{display:flex;justify-content:flex-end;gap:12px;padding:16px 28px 20px;border-top:1px solid #edf0f2;background:#fff;flex:0 0 auto}
+.dialog-actions button{min-height:48px;padding:10px 19px;border-radius:12px;border:1px solid #dbe3e9;background:white;color:#345b77;font:600 15px 'Poppins',sans-serif;cursor:pointer}
 .dialog-actions .save{background:#315b78;color:white;border-color:#315b78}
+@media(max-width:520px){
+ .modal{padding:0;align-items:center}
+ .dialog{width:calc(100vw - 58px);max-width:650px;max-height:calc(100dvh - 24px);border-radius:27px}
+ .dialog-header{padding:34px 38px 30px}
+ .dialog h2{font-size:24px}
+ .form-scroll{padding:34px 38px 22px}
+ .formgrid{gap:25px}
+ .formgrid label{font-size:17px}
+ .formgrid input,.formgrid select{height:69px;font-size:22px;padding:0 22px;border-radius:16px}
+ .dialog-actions{padding:14px 20px 18px}
+}
 @media(min-width:901px){
  main{padding-top:22px}
  .details{grid-template-columns:1fr 1fr}
@@ -182,7 +201,7 @@ footer{text-align:center;color:#84919c;font-size:11px;padding:20px}
 }
 .card-head{margin-bottom:36px}
 .card h2{color:#222d39}
-avatarfield label{color:#778391}
+.field label{color:#778391}
 .field strong{color:#27313d}
 @media(max-width:520px){
   .cover{
@@ -252,7 +271,7 @@ avatarfield label{color:#778391}
     <div class="route-line"><div><strong>ADD</strong><span>Addis Ababa</span></div><div class="plane">✈</div><div><strong>KUW</strong><span>Kuwait</span></div></div>
   </div>
   <div class="card document-card">
-
+    
     <div class="document-viewer"><button class="slide-arrow prev" id="docPrev" type="button" aria-label="Previous document">‹</button><div class="document-paper" id="documentPaper"><div class="sample-doc"><div class="sample-doc-brand">E-LMIS <span>PERSONAL DASHBOARD</span></div><div class="sample-doc-rule"></div><div class="sample-doc-title">TRAVEL DOCUMENT PHOTO</div><div class="sample-doc-sub">DEMO PREVIEW — NOT AN OFFICIAL DOCUMENT</div><div class="sample-doc-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sample-doc-stamp">SAMPLE</div><div class="sample-doc-foot">Choose “Add document photos” to preview your own document images here</div></div></div><button class="slide-arrow next" id="docNext" type="button" aria-label="Next document">›</button></div>
     <div class="document-count" id="documentCount">Sample preview · 0 uploaded images</div>
   </div>
@@ -265,431 +284,75 @@ avatarfield label{color:#778391}
 <section class="panel" id="applications"><div class="card"><h2>Applications</h2><p class="notice">Application tracking is not connected in this demo.</p></div></section>
 <section class="panel" id="certificates"><div class="card"><h2>Certificates</h2><p class="notice">Certificates section placeholder.</p></div></section>
 <footer>Independent visual demo · Not affiliated with a ministry or government agency</footer></main>
-<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle"><div class="dialog"><h2 id="editTitle">Edit Demo Profile</h2><div class="notice">Changes update this page only; nothing is uploaded.</div><div class="formgrid">
-<label>First Name<input id="editFirst" value="Memberu"></label><label>Middle Name<input id="editMiddle" value="Markos"></label><label>Last Name<input id="editLast" value="Atiso"></label><label>Birth Date<input type="date" value="1999-08-26"></label>
-</div><div class="dialog-actions"><button onclick="closeEdit()">Cancel</button><button class="save" onclick="saveEdit()">Save Preview</button></div></div></div>
-<script>   
-"use strict";
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle"><div class="dialog">
+ <div class="dialog-header"><h2 id="editTitle">Edit E-LMIS Personal Information</h2></div>
+ <div class="form-scroll"><div class="formgrid">
+  <label>First Name<input id="editFirst" type="text" value="Memberu" autocomplete="given-name"></label>
+  <label>Middle Name<input id="editMiddle" type="text" value="Markos"></label>
+  <label>Last Name<input id="editLast" type="text" value="Atiso" autocomplete="family-name"></label>
+  <label>E-LMIS Registration ID<input id="editRegistration" type="text" value="EM12595052"></label>
+  <label>Birth Date<input id="editBirth" type="date" value="1999-08-26"></label>
+  <label>Phone Number<input id="editPhone" type="tel" value="Private" autocomplete="tel"></label>
+  <label>Email Address<input id="editEmail" type="email" value="" autocomplete="email"></label>
+  <label>Region<input id="editRegion" type="text" value=""></label>
+  <label>Sub-City<input id="editSubCity" type="text" value=""></label>
+  <label>Gender<select id="editGender"><option value="">Select Gender</option><option>Male</option><option>Female</option></select></label>
+  <label>Nationality<input id="editNationality" type="text" value=""></label>
+ </div></div>
+ <div class="dialog-actions"><button type="button" onclick="closeEdit()">Cancel</button><button class="save" type="button" onclick="saveEdit()">Save Changes</button></div>
+ </div></div>
+<script>
+const tabButtons=[...document.querySelectorAll('.tab')];
+tabButtons.forEach(button=>button.addEventListener('click',()=>{
+ tabButtons.forEach(item=>item.classList.toggle('active',item===button));
+ document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
+}));
+function openEdit(){document.getElementById('editModal').classList.add('open');document.body.style.overflow='hidden'}
+function closeEdit(){document.getElementById('editModal').classList.remove('open');document.body.style.overflow=''}
+function saveEdit(){
+ const first=document.getElementById('editFirst').value.trim(),middle=document.getElementById('editMiddle').value.trim(),last=document.getElementById('editLast').value.trim();
+ document.getElementById('firstName').textContent=first||'—';document.getElementById('middleName').textContent=middle||'—';document.getElementById('lastName').textContent=last||'—';
+ document.getElementById('fullName').textContent=[first,middle,last].filter(Boolean).join(' ')||'Profile';
+ const birth=document.getElementById('editBirth').value;
+ const birthField=[...document.querySelectorAll('#general .field')].find(el=>el.querySelector('label')?.textContent.trim()==='Birth Date');
+ if(birthField)birthField.querySelector('strong').textContent=birth||'—';
+ closeEdit();
+}
+document.getElementById('editModal').addEventListener('click',event=>{if(event.target.id==='editModal')closeEdit()});
 
-/* =====================================
-   1. RECEIVE USER DATA FROM INDEX.HTML
-===================================== */
-
-let user = null;
-
-try {
-  user = JSON.parse(localStorage.getItem("user") || "null");
-} catch (error) {
-  console.error("User data error:", error);
+// Visa & Travel: local image previews and demo-only receipt review animation.
+let travelDocuments=[];let travelDocumentIndex=0;
+const documentInput=document.getElementById('documentFiles');
+const documentPaper=document.getElementById('documentPaper');
+const documentCount=document.getElementById('documentCount');
+function renderTravelDocument(){
+ documentPaper.innerHTML='';
+ if(!travelDocuments.length){
+  documentPaper.innerHTML='<div class="sample-doc"><div class="sample-doc-brand">E-LMIS <span>PERSONAL DASHBOARD</span></div><div class="sample-doc-rule"></div><div class="sample-doc-title">TRAVEL DOCUMENT PHOTO</div><div class="sample-doc-sub">DEMO PREVIEW — NOT AN OFFICIAL DOCUMENT</div><div class="sample-doc-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sample-doc-stamp">SAMPLE</div><div class="sample-doc-foot">Choose “Add document photos” to preview your own document images here</div></div>';
+  documentCount.textContent='Sample preview · 0 uploaded images';return;
+ }
+ const img=document.createElement('img');img.src=travelDocuments[travelDocumentIndex];img.alt='Travel document preview '+(travelDocumentIndex+1);documentPaper.appendChild(img);
+ documentCount.textContent='Document '+(travelDocumentIndex+1)+' of '+travelDocuments.length+' · local preview only';
 }
 
-if (!user) {
-  window.location.replace("index.html");
-}
-
-/* =====================================
-   2. HELPER FUNCTIONS
-===================================== */
-
-function getValue(...values) {
-  for (const value of values) {
-    if (value !== undefined && value !== null &&
-        String(value).trim() !== "") {
-      return String(value);
-    }
-  }
-  return "—";
-}
-
-function setText(id, value) {
-  const element = document.getElementById(id);
-  if (element) element.textContent = getValue(value);
-}
-
-/* =====================================
-   3. DISPLAY PERSONAL INFORMATION
-===================================== */
-
-if (user) {
-  const fullName = getValue(
-    user.name,
-    [user.firstName, user.middleName, user.lastName]
-      .filter(Boolean).join(" ")
-  );
-
-  setText("fullName", fullName);
-
-  const nameParts = fullName === "—"
-    ? []
-    : fullName.split(/\s+/);
-
-  setText("firstName", user.firstName || nameParts[0]);
-  setText("middleName", user.middleName || nameParts[1]);
-  setText("lastName", user.lastName || nameParts.slice(2).join(" "));
-
-  // Find existing information fields by their labels.
-  const fields = document.querySelectorAll("#general .field");
-
-  const fieldValues = {
-    "Birth Date": user.dob || user.birthDate,
-    "Gender": user.gender,
-    "Nationality": user.nationality,
-    "Phone Number": user.phone,
-    "Email Address": user.email
-  };
-
-  fields.forEach(field => {
-    const label = field.querySelector("label");
-    const value = field.querySelector("strong");
-
-    if (label && value && fieldValues[label.textContent.trim()] !== undefined) {
-      value.textContent = getValue(
-        fieldValues[label.textContent.trim()]
-      );
-    }
-  });
-
-  // Personal ID
-  const idParagraph = document.querySelector(".person p");
-  if (idParagraph) {
-    idParagraph.textContent = "ID: " +
-      getValue(user.elmis, user.personalId, user.nationalId);
-  }
-
-
-// Profile photo and initials
-const initials = fullName
-  .split(/\s+/)
-  .filter(Boolean)
-  .slice(0, 2)
-  .map(word => word[0].toUpperCase())
-  .join("") || "U";
-
-// Top-right account photo
-document.querySelectorAll(".account").forEach(element => {
-  element.replaceChildren();
-
-  element.style.overflow = "hidden";
-  element.style.padding = "0";
-  element.style.background = "#f8fafb";
-
-  if (user.photo && user.photo.trim() !== "") {
-    const img = document.createElement("img");
-
-    img.src = user.photo;
-    img.alt = "Profile Photo";
-
-    img.style.width = "100%";
-    img.style.height = "100%";
-    img.style.objectFit = "cover";
-    img.style.display = "block";
-    img.style.borderRadius = "50%";
-
-    img.onerror = function () {
-      element.replaceChildren();
-      element.textContent = initials;
-    };
-
-    element.appendChild(img);
-  } else {
-    element.textContent = initials;
-  }
+ travelDocuments.forEach(url=>URL.revokeObjectURL(url));
+ travelDocuments=Array.from(event.target.files||[]).filter(file=>file.type.startsWith('image/')).map(file=>URL.createObjectURL(file));travelDocumentIndex=0;renderTravelDocument();
+});
+document.getElementById('docPrev').addEventListener('click',()=>{if(travelDocuments.length){travelDocumentIndex=(travelDocumentIndex-1+travelDocuments.length)%travelDocuments.length;renderTravelDocument();}});
+document.getElementById('docNext').addEventListener('click',()=>{if(travelDocuments.length){travelDocumentIndex=(travelDocumentIndex+1)%travelDocuments.length;renderTravelDocument();}});
+const receiptInput=document.getElementById('receiptFile');
+receiptInput.addEventListener('change',()=>{
+ const file=receiptInput.files&&receiptInput.files[0],preview=document.getElementById('receiptPreview');
+ document.getElementById('receiptName').textContent=file?file.name:'No file chosen';
+ document.getElementById('receiptReviewStatus').classList.remove('show');
+ if(file&&file.type.startsWith('image/')){if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);const url=URL.createObjectURL(file);preview.src=url;preview.dataset.objectUrl=url;preview.hidden=false;document.getElementById('receiptStatus').textContent='Receipt image selected. Preview only; not uploaded.';}
+ else{preview.hidden=true;document.getElementById('receiptStatus').textContent='';}
+});
+document.getElementById('receiptSubmit').addEventListener('click',()=>{
+ const file=receiptInput.files&&receiptInput.files[0],status=document.getElementById('receiptStatus'),review=document.getElementById('receiptReviewStatus');
+ if(!file||!file.type.startsWith('image/')){status.textContent='Please choose a valid receipt photo first.';review.classList.remove('show');return;}
+ status.textContent='Demo status only — no file was sent to a server.';review.classList.remove('show');void review.offsetWidth;review.classList.add('show');
 });
 
-// Main profile avatar displays the photo
-document.querySelectorAll(".avatar").forEach(element => {
-  element.replaceChildren();
-
-  element.style.overflow = "hidden";
-  element.style.padding = "0";
-
-  if (user.photo && user.photo.trim() !== "") {
-    const img = document.createElement("img");
-
-    img.src = user.photo;
-    img.alt = "Profile Photo";
-
-    img.style.width = "100%";
-    img.style.height = "100%";
-    img.style.objectFit = "cover";
-    img.style.display = "block";
-    img.style.borderRadius = "inherit";
-
-    img.onerror = function () {
-      element.replaceChildren();
-      element.textContent = initials;
-      element.style.padding = "";
-    };
-
-    element.appendChild(img);
-  } else {
-    element.textContent = initials;
-  }
-});
-
-
-  // Edit form
-  setText("editTitle", "Edit Profile");
-
-  const editFirst = document.getElementById("editFirst");
-  const editMiddle = document.getElementById("editMiddle");
-  const editLast = document.getElementById("editLast");
-
-  if (editFirst) editFirst.value = user.firstName || nameParts[0] || "";
-  if (editMiddle) editMiddle.value = user.middleName || nameParts[1] || "";
-  if (editLast) editLast.value = user.lastName || nameParts.slice(2).join(" ") || "";
-}
-
-/* =====================================
-   4. TAB NAVIGATION
-===================================== */
-
-const tabButtons = [...document.querySelectorAll(".tab")];
-
-tabButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    tabButtons.forEach(item =>
-      item.classList.toggle("active", item === button)
-    );
-
-    document.querySelectorAll(".panel").forEach(panel => {
-      panel.classList.toggle(
-        "active",
-        panel.id === button.dataset.tab
-      );
-    });
-  });
-});
-
-/* =====================================
-   5. EDIT PROFILE
-===================================== */
-
-function openEdit() {
-  document.getElementById("editModal")?.classList.add("open");
-}
-
-function closeEdit() {
-  document.getElementById("editModal")?.classList.remove("open");
-}
-
-function saveEdit() {
-  const first = document.getElementById("editFirst").value.trim();
-  const middle = document.getElementById("editMiddle").value.trim();
-  const last = document.getElementById("editLast").value.trim();
-
-  setText("firstName", first);
-  setText("middleName", middle);
-  setText("lastName", last);
-
-  const fullName = [first, middle, last].filter(Boolean).join(" ");
-  setText("fullName", fullName);
-
-  if (user) {
-    user.firstName = first;
-    user.middleName = middle;
-    user.lastName = last;
-    user.name = fullName;
-
-    localStorage.setItem("user", JSON.stringify(user));
-  }
-
-  closeEdit();
-}
-
-document.getElementById("editModal")?.addEventListener("click", event => {
-  if (event.target.id === "editModal") closeEdit();
-});
-
-/* =====================================
-   6. TRAVEL DOCUMENTS FROM INDEX.HTML
-===================================== */
-
-let travelDocuments = [];
-let travelDocumentIndex = 0;
-
-const documentInput = document.getElementById("documentFiles");
-const documentPaper = document.getElementById("documentPaper");
-const documentCount = document.getElementById("documentCount");
-
-function getUserDocuments() {
-  if (!user) return [];
-
-  const documents = [
-    ...(Array.isArray(user.documents) ? user.documents : []),
-    user.doc,
-    user.doc2
-  ];
-
-  return [...new Set(
-    documents.filter(item =>
-      typeof item === "string" && item.trim() !== ""
-    )
-  )];
-}
-
-travelDocuments = getUserDocuments();
-
-function renderTravelDocument() {
-  documentPaper.replaceChildren();
-
-  if (!travelDocuments.length) {
-    const sample = document.createElement("div");
-    sample.className = "sample-doc";
-    sample.innerHTML = `
-      <div class="sample-doc-brand">
-        E-LMIS <span>PERSONAL DASHBOARD</span>
-      </div>
-      <div class="sample-doc-rule"></div>
-      <div class="sample-doc-title">TRAVEL DOCUMENT PHOTO</div>
-      <div class="sample-doc-sub">
-        DEMO PREVIEW — NOT AN OFFICIAL DOCUMENT
-      </div>
-      <div class="sample-doc-lines">
-        <i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
-      <div class="sample-doc-stamp">SAMPLE</div>
-      <div class="sample-doc-foot">
-        No document images provided for this user
-      </div>
-    `;
-
-    documentPaper.appendChild(sample);
-    documentCount.textContent = "Sample preview · 0 uploaded images";
-    return;
-  }
-
-  const img = document.createElement("img");
-  img.src = travelDocuments[travelDocumentIndex];
-  img.alt = "Travel document " + (travelDocumentIndex + 1);
-
-  documentPaper.appendChild(img);
-
-  documentCount.textContent =
-    "Document " + (travelDocumentIndex + 1) +
-    " of " + travelDocuments.length;
-}
-
-renderTravelDocument();
-
-// Optional local image selection
-documentInput?.addEventListener("change", event => {
-  const files = Array.from(event.target.files || [])
-    .filter(file => file.type.startsWith("image/"));
-
-  const localImages = files.map(file => URL.createObjectURL(file));
-
-  travelDocuments = [...getUserDocuments(), ...localImages];
-  travelDocumentIndex = 0;
-
-  renderTravelDocument();
-});
-
-document.getElementById("docPrev")?.addEventListener("click", () => {
-  if (!travelDocuments.length) return;
-
-  travelDocumentIndex =
-    (travelDocumentIndex - 1 + travelDocuments.length) %
-    travelDocuments.length;
-
-  renderTravelDocument();
-});
-
-document.getElementById("docNext")?.addEventListener("click", () => {
-  if (!travelDocuments.length) return;
-
-  travelDocumentIndex =
-    (travelDocumentIndex + 1) % travelDocuments.length;
-
-  renderTravelDocument();
-});
-
-/* =====================================
-   7. VISA AND APPLICATION INFORMATION
-===================================== */
-
-// Existing HTML sections are preserved.
-// These values are available for adding to the relevant sections.
-if (user) {
-  console.log("Visa:", user.visaType || user.visa);
-  console.log("Destination:", user.country);
-  console.log("Passport:", user.passport);
-  console.log("Application:", user.applicationRef);
-  console.log("Status:", user.applicationStatus);
-}
-
-/* =====================================
-   8. RECEIPT IMAGE PREVIEW
-===================================== */
-
-const receiptInput = document.getElementById("receiptFile");
-
-receiptInput?.addEventListener("change", () => {
-  const file = receiptInput.files?.[0];
-  const preview = document.getElementById("receiptPreview");
-
-  document.getElementById("receiptName").textContent =
-    file ? file.name : "No file chosen";
-
-  document.getElementById("receiptReviewStatus")
-    .classList.remove("show");
-
-  if (file && file.type.startsWith("image/")) {
-    if (preview.dataset.objectUrl) {
-      URL.revokeObjectURL(preview.dataset.objectUrl);
-    }
-
-    const url = URL.createObjectURL(file);
-
-    preview.src = url;
-    preview.dataset.objectUrl = url;
-    preview.hidden = false;
-
-    document.getElementById("receiptStatus").textContent =
-      "Receipt selected. Preview only; not uploaded.";
-  } else {
-    preview.hidden = true;
-    document.getElementById("receiptStatus").textContent = "";
-  }
-});
-
-/* =====================================
-   9. DEMO RECEIPT BUTTON
-===================================== */
-
-document.getElementById("receiptSubmit")
-  ?.addEventListener("click", () => {
-
-    const file = receiptInput?.files?.[0];
-    const status = document.getElementById("receiptStatus");
-    const review = document.getElementById("receiptReviewStatus");
-
-    if (!file || !file.type.startsWith("image/")) {
-      status.textContent = "Please choose a valid receipt photo first.";
-      review.classList.remove("show");
-      return;
-    }
-
-    status.textContent =
-      "Demo only — no receipt was sent to a server.";
-
-    review.classList.remove("show");
-    void review.offsetWidth;
-    review.classList.add("show");
-});
-
-/* =====================================
-   10. RESTORE LAST ACTIVE TAB
-===================================== */
-
-const savedTab = localStorage.getItem("elmis_active_tab");
-
-if (savedTab) {
-  const savedButton = document.querySelector(
-    '.tab[data-tab="' + savedTab + '"]'
-  );
-
-  if (savedButton) savedButton.click();
-}
 </script>
 </body></html>
