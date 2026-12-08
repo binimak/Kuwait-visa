@@ -107,6 +107,496 @@ footer{text-align:center;color:#84919c;font-size:11px;padding:20px}
   background-position:center 49%;
   box-shadow:0 8px 24px rgba(24,67,91,.10);
 }
+<style>
+/* =================================
+   PAYMENT MAIN DESIGN
+================================= */
+
+.payment-card,
+.payment-card *{
+  box-sizing:border-box;
+}
+
+.payment-card{
+  width:100%;
+  max-width:720px;
+  margin:25px auto;
+  padding:30px;
+  background:#fff !important;
+  border:1px solid #e7e9ec;
+  border-radius:25px;
+  box-shadow:0 5px 25px rgba(0,0,0,.035);
+  font-family:Arial,sans-serif;
+  color:#203d5b;
+}
+
+/* HEADING */
+
+.payment-heading{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.payment-heading h2{
+  font-size:25px;
+  font-weight:850;
+  color:#123e69;
+  margin:0 0 12px;
+  line-height:1.35;
+}
+
+.payment-heading p{
+  color:#818c98;
+  font-size:18px;
+  margin:0;
+  line-height:1.5;
+}
+
+/* =================================
+   BANK INFORMATION
+================================= */
+
+.bank-demo{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  width:100%;
+  padding:22px;
+  background:linear-gradient(120deg,#f0f7ff,#fff);
+  border:1.5px solid #dce8f2;
+  border-radius:22px;
+  margin-bottom:25px;
+}
+
+.bank-logo-image{
+  width:100px;
+  height:100px;
+  flex-shrink:0;
+  object-fit:contain;
+  padding:8px;
+  border-radius:17px;
+  background:#fff;
+  box-shadow:0 4px 15px rgba(20,60,90,.07);
+}
+
+.bank-copy{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.bank-copy strong{
+  color:#123e69;
+  font-size:20px;
+  font-weight:850;
+  line-height:1.4;
+}
+
+.bank-copy span{
+  color:#4e5d6b;
+  font-size:16px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.bank-copy b{
+  color:#1265ad;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.account-copy{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.account-copy b{
+  font-size:20px;
+  letter-spacing:.6px;
+  color:#1265ad;
+}
+
+.account-copy button{
+  border:0;
+  padding:8px 13px;
+  background:#075bb5;
+  color:#fff;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* =================================
+   RECEIPT CARD
+================================= */
+
+.receipt-card{
+  width:100%;
+  padding:28px;
+  background:#fff !important;
+  border:1px solid #e5e8ec;
+  border-radius:23px;
+  box-shadow:0 4px 17px rgba(0,0,0,.025);
+}
+
+.receipt-heading{
+  text-align:center;
+  margin-bottom:24px;
+}
+
+.receipt-heading h2{
+  font-size:22px;
+  color:#123e69;
+  font-weight:850;
+  line-height:1.5;
+  margin:0 0 10px;
+}
+
+.receipt-heading p{
+  font-size:16px;
+  line-height:1.6;
+  color:#818b97;
+  margin:0;
+}
+
+/* =================================
+   UPLOAD BOX
+================================= */
+
+.receipt-drop{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  width:100%;
+  min-height:235px;
+  padding:25px 15px;
+  background:#f8faff;
+  border:3px dashed #73a6d3;
+  border-radius:22px;
+  text-align:center;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.receipt-drop:hover{
+  background:#f0f7ff;
+  border-color:#1765ba;
+}
+
+.folder-icon{
+  font-size:62px;
+  line-height:1;
+}
+
+.receipt-drop strong{
+  color:#35475a;
+  font-size:17px;
+  line-height:1.5;
+}
+
+.file-choose{
+  display:inline-block;
+  background:#075dc5;
+  color:#fff;
+  padding:12px 24px;
+  border-radius:25px;
+  font-size:16px;
+  font-weight:800;
+}
+
+.file-name{
+  color:#45515e;
+  font-size:14px;
+  overflow-wrap:anywhere;
+  max-width:100%;
+}
+
+#receiptFile{
+  display:none;
+}
+
+/* =================================
+   IMAGE PREVIEW
+================================= */
+
+.receipt-preview{
+  display:block;
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  background:#fff;
+  border:1px solid #e2e8ee;
+  border-radius:15px;
+  padding:7px;
+  margin-top:18px;
+}
+
+.receipt-preview[hidden]{
+  display:none;
+}
+
+/* =================================
+   SUBMIT BUTTON
+================================= */
+
+.submit-receipt{
+  width:100%;
+  min-height:70px;
+  margin-top:22px;
+  border:0;
+  border-radius:16px;
+  background:#0758c5;
+  color:#fff;
+  font-size:20px;
+  font-weight:850;
+  cursor:pointer;
+  box-shadow:0 5px 14px rgba(0,80,180,.16);
+  transition:.25s;
+}
+
+.submit-receipt:active{
+  transform:scale(.98);
+}
+
+.submit-receipt:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.submit-receipt.loading{
+  opacity:.8;
+  pointer-events:none;
+}
+
+/* =================================
+   LOADING ANIMATION
+================================= */
+
+.submit-loader{
+  display:inline-block;
+  width:19px;
+  height:19px;
+  border:3px solid rgba(255,255,255,.4);
+  border-top-color:#fff;
+  border-radius:50%;
+  vertical-align:middle;
+  margin-right:10px;
+  animation:reviewSpin .8s linear infinite;
+}
+
+@keyframes reviewSpin{
+  to{transform:rotate(360deg)}
+}
+
+/* =================================
+   UNDER REVIEW CARD
+================================= */
+
+.receipt-review-status{
+  display:none;
+  align-items:center;
+  gap:15px;
+  padding:20px;
+  margin-top:19px;
+  background:linear-gradient(135deg,#fff9e9,#fff);
+  border:1px solid #efd99e;
+  border-radius:17px;
+  box-shadow:0 5px 20px rgba(210,160,40,.08);
+}
+
+.receipt-review-status.show{
+  display:flex;
+  animation:reviewAppear .55s ease forwards;
+}
+
+@keyframes reviewAppear{
+  0%{
+    opacity:0;
+    transform:translateY(15px) scale(.96);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* SPINNER */
+
+.review-spinner{
+  width:39px;
+  height:39px;
+  min-width:39px;
+  border:4px solid #f5e7bf;
+  border-top:4px solid #e5a326;
+  border-radius:50%;
+  animation:reviewSpin 1s linear infinite;
+}
+
+/* REVIEW TEXT */
+
+.review-copy{
+  color:#a36b0c;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:.7px;
+  line-height:1.5;
+}
+
+.review-copy small{
+  display:block;
+  color:#89919b;
+  font-size:12px;
+  font-weight:400;
+  margin-top:6px;
+  line-height:1.6;
+}
+
+/* PULSING DOT */
+
+.review-dot{
+  width:9px;
+  height:9px;
+  display:inline-block;
+  background:#e6a52b;
+  border-radius:50%;
+  margin-right:6px;
+  animation:reviewPulse 1.2s infinite;
+}
+
+@keyframes reviewPulse{
+  0%,100%{
+    opacity:1;
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(230,165,43,.4);
+  }
+  50%{
+    opacity:.5;
+    transform:scale(1.4);
+    box-shadow:0 0 0 7px rgba(230,165,43,0);
+  }
+}
+
+.receipt-status{
+  font-size:13px;
+  text-align:center;
+  line-height:1.6;
+  color:#16815c;
+  margin-top:12px;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media(max-width:600px){
+
+  .payment-card{
+    padding:23px 16px;
+    border-radius:22px;
+    margin:15px auto;
+  }
+
+  .payment-heading h2{
+    font-size:22px;
+  }
+
+  .payment-heading p{
+    font-size:17px;
+  }
+
+  .bank-demo{
+    gap:13px;
+    padding:16px 12px;
+    border-radius:18px;
+  }
+
+  .bank-logo-image{
+    width:76px;
+    height:76px;
+  }
+
+  .bank-copy{
+    gap:7px;
+  }
+
+  .bank-copy strong{
+    font-size:16px;
+  }
+
+  .bank-copy span{
+    font-size:14px;
+  }
+
+  .account-copy b{
+    font-size:16px;
+  }
+
+  .receipt-card{
+    padding:21px 14px;
+  }
+
+  .receipt-heading h2{
+    font-size:20px;
+  }
+
+  .receipt-heading p{
+    font-size:15px;
+  }
+
+  .receipt-drop{
+    min-height:225px;
+    padding:22px 10px;
+  }
+
+  .folder-icon{
+    font-size:57px;
+  }
+
+  .receipt-drop strong{
+    font-size:16px;
+  }
+
+  .submit-receipt{
+    min-height:66px;
+    font-size:19px;
+  }
+
+  .receipt-review-status{
+    padding:16px 12px;
+  }
+}
+
+@media(max-width:360px){
+
+  .bank-demo{
+    gap:9px;
+    padding:12px 9px;
+  }
+
+  .bank-logo-image{
+    width:65px;
+    height:65px;
+  }
+
+  .bank-copy strong{
+    font-size:14px;
+  }
+
+  .bank-copy span{
+    font-size:13px;
+  }
+
+  .account-copy b{
+    font-size:14px;
+  }
+}
 .cover:after{
   content:"";
   position:absolute;
@@ -244,7 +734,7 @@ avatarfield label{color:#778391}
 <nav class="tabs" aria-label="Profile sections"><button class="tab active" data-tab="general">General</button><button class="tab" data-tab="travel">Visa &amp; Travel</button><button class="tab" data-tab="education">Education</button><button class="tab" data-tab="work">Work Experience</button><button class="tab" data-tab="skills">Skills</button><button class="tab" data-tab="applications">Applications</button><button class="tab" data-tab="certificates">Certificates</button></nav>
 <section class="panel active" id="general"><div class="card"><div class="card-head"><h2>Contact Information</h2><button class="edit-link" onclick="openEdit()">Edit</button></div><div class="details">
 <div class="field"><label>First Name</label><strong id="firstName">Memberu</strong></div><div class="field"><label>Middle Name</label><strong id="middleName">Markos</strong></div><div class="field"><label>Last Name</label><strong id="lastName">Atiso</strong></div><div class="field"><label>Birth Date</label><strong>1999-08-26</strong></div><div class="field"><label>Gender</label><strong>Not specified</strong></div><div class="field"><label>Nationality</label><strong>Sample information</strong></div><div class="field"><label>Phone Number</label><strong>Not provided</strong></div><div class="field"><label>Email Address</label><strong>Not provided</strong></div>
-</div></div><div class="card"><div class="card-head"><h2>Profile Overview</h2><span class="tag">Demo</span></div><div class="notice">This is a visual HTML demonstration only. It does not connect to a government system, submit applications, verify identity, or transmit personal information.</div></div></section>
+</div></div></section>
 <section class="panel" id="travel">
   <div class="travel-intro">
     <h2>Travel &amp; Employment Preparation</h2>
@@ -256,15 +746,166 @@ avatarfield label{color:#778391}
     <div class="document-viewer"><button class="slide-arrow prev" id="docPrev" type="button" aria-label="Previous document">‹</button><div class="document-paper" id="documentPaper"><div class="sample-doc"><div class="sample-doc-brand">E-LMIS <span>PERSONAL DASHBOARD</span></div><div class="sample-doc-rule"></div><div class="sample-doc-title">TRAVEL DOCUMENT PHOTO</div><div class="sample-doc-sub">DEMO PREVIEW — NOT AN OFFICIAL DOCUMENT</div><div class="sample-doc-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sample-doc-stamp">SAMPLE</div><div class="sample-doc-foot">Choose “Add document photos” to preview your own document images here</div></div></div><button class="slide-arrow next" id="docNext" type="button" aria-label="Next document">›</button></div>
     <div class="document-count" id="documentCount">Sample preview · 0 uploaded images</div>
   </div>
-  <div class="card payment-card"><div class="payment-heading"><h2>SECURE PAYMENT METHOD</h2><p>Payment information</p></div><div class="bank-demo"><div class="bank-icon">🏦</div><div class="bank-copy"><strong>Commercial Bank of Ethiopia (CBE)</strong><span>Account Number: <b>Enter verified account number</b></span><span>Account Name: <b>Enter verified account name</b></span></div></div><p class="demo-warning">DEMO TEMPLATE — Replace the placeholders with verified account details only when authorized. This page does not process or verify payments.</p></div>
-  <div class="card receipt-card"><div class="receipt-heading"><h2>Upload receipt (photo) / የክፍያ ደረሰኝ ፎቶ</h2><p>Choose your payment receipt image from your device.</p></div><label class="receipt-drop" for="receiptFile"><span class="folder-icon">▱</span><strong>Receipt photo / የክፍያ ደረሰኝ ፎቶ</strong><span class="file-choose">Choose File</span><span class="file-name" id="receiptName">No file chosen</span><input id="receiptFile" type="file" accept="image/*"></label><img id="receiptPreview" class="receipt-preview" alt="Receipt preview" hidden><button class="submit-receipt" id="receiptSubmit" type="button">Submit receipt</button><div class="receipt-review-status" id="receiptReviewStatus" role="status" aria-live="polite"><span class="review-spinner" aria-hidden="true"></span><span class="review-copy">RECEIPT: IN REVIEW<small>Your receipt is marked as awaiting review in this demo.</small></span></div><p class="receipt-status" id="receiptStatus" aria-live="polite"></p></div>
+<section class="card payment-card">
+
+  <!-- HEADING -->
+
+  <div class="payment-heading">
+
+    <h2>SECURE PAYMENT METHOD</h2>
+
+    <p>Pay securely via CBE Bank Transfer</p>
+
+  </div>
+
+  <!-- BANK DETAILS -->
+
+  <div class="bank-demo">
+
+    <img
+      class="bank-logo-image"
+      src="https://res.cloudinary.com/dwclusteb/image/upload/v1796708503/images_1_2_er9kdn.jpg"
+      alt="Bank Image"
+    >
+
+    <div class="bank-copy">
+
+      <strong>
+        Commercial Bank of Ethiopia (CBE)
+      </strong>
+
+      <span>
+        Account Number:
+        <div class="account-copy">
+          <b id="accountNumber">1000741215989</b>
+
+          <button
+            type="button"
+            id="copyAccount">
+            COPY
+          </button>
+        </div>
+      </span>
+
+      <span>
+        Name:
+        <b>አ/ቶ አማኑኤል ዩሀንስ አባት</b>
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- RECEIPT UPLOAD -->
+
+  <div class="receipt-card">
+
+    <div class="receipt-heading">
+
+      <h2>
+        Upload receipt (photo)/
+        የክፍያ ደረሰኝ ፎቶ
+      </h2>
+
+      <p>
+        Choose your payment receipt from your device
+        storage. Images are processed client-side to
+        minimize upload size.
+      </p>
+
+    </div>
+
+    <!-- CHOOSE FILE -->
+
+    <label
+      class="receipt-drop"
+      for="receiptFile">
+
+      <span class="folder-icon">📁</span>
+
+      <strong>
+        Receipt photo/የክፍያ ደረሰኝ ፎቶ
+      </strong>
+
+      <span class="file-choose">
+        Choose File
+      </span>
+
+      <span
+        class="file-name"
+        id="receiptName">
+        No file chosen
+      </span>
+
+      <input
+        type="file"
+        id="receiptFile"
+        accept="image/*"
+      >
+
+    </label>
+
+    <!-- PREVIEW -->
+
+    <img
+      id="receiptPreview"
+      class="receipt-preview"
+      alt="Receipt Preview"
+      hidden
+    >
+
+    <!-- SUBMIT -->
+
+    <button
+      class="submit-receipt"
+      id="receiptSubmit"
+      type="button"
+      disabled>
+
+      Submit receipt
+
+    </button>
+
+    <!-- UNDER REVIEW ANIMATION -->
+
+    <div
+      class="receipt-review-status"
+      id="receiptReviewStatus"
+      role="status"
+      aria-live="polite">
+
+      <span class="review-spinner"></span>
+
+      <span class="review-copy">
+
+        <span class="review-dot"></span>
+        UNDER REVIEW
+
+        <small>
+          Your payment receipt is waiting for verification.
+          የክፍያ ደረሰኝዎ በምርመራ ላይ ነው።
+        </small>
+
+      </span>
+
+    </div>
+
+    <p
+      class="receipt-status"
+      id="receiptStatus"
+      aria-live="polite">
+    </p>
+
+  </div>
+
+</section>
 </section>
 <section class="panel" id="education"><div class="card"><h2>Education</h2><p class="notice">Education history section placeholder.</p></div></section>
 <section class="panel" id="work"><div class="card"><h2>Work Experience</h2><p class="notice">Work experience section placeholder.</p></div></section>
 <section class="panel" id="skills"><div class="card"><h2>Skills</h2><p class="notice">Skills section placeholder.</p></div></section>
 <section class="panel" id="applications"><div class="card"><h2>Applications</h2><p class="notice">Application tracking is not connected in this demo.</p></div></section>
 <section class="panel" id="certificates"><div class="card"><h2>Certificates</h2><p class="notice">Certificates section placeholder.</p></div></section>
-<footer>Independent visual demo · Not affiliated with a ministry or government agency</footer></main>
+</main>
 <div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle"><div class="dialog"><h2 id="editTitle">Edit Demo Profile</h2><div class="notice">Changes update this page only; nothing is uploaded.</div><div class="formgrid">
 <label>First Name<input id="editFirst" value="Memberu"></label><label>Middle Name<input id="editMiddle" value="Markos"></label><label>Last Name<input id="editLast" value="Atiso"></label><label>Birth Date<input type="date" value="1999-08-26"></label>
 </div><div class="dialog-actions"><button onclick="closeEdit()">Cancel</button><button class="save" onclick="saveEdit()">Save Preview</button></div></div></div>
@@ -618,78 +1259,139 @@ if (user) {
   console.log("Status:", user.applicationStatus);
 }
 
+
 /* =====================================
-   8. RECEIPT IMAGE PREVIEW
+   RECEIPT UPLOAD - FIXED VERSION
 ===================================== */
 
-const receiptInput = document.getElementById("receiptFile");
+(function () {
+  "use strict";
 
-receiptInput?.addEventListener("change", () => {
-  const file = receiptInput.files?.[0];
+  const fileInput = document.getElementById("receiptFile");
   const preview = document.getElementById("receiptPreview");
+  const fileName = document.getElementById("receiptName");
+  const submit = document.getElementById("receiptSubmit");
+  const status = document.getElementById("receiptStatus");
+  const review = document.getElementById("receiptReviewStatus");
 
-  document.getElementById("receiptName").textContent =
-    file ? file.name : "No file chosen";
+  const copyButton = document.getElementById("copyAccount");
+  const accountNumber = document.getElementById("accountNumber");
 
-  document.getElementById("receiptReviewStatus")
-    .classList.remove("show");
+  if (!fileInput || !preview || !submit || !review) return;
 
-  if (file && file.type.startsWith("image/")) {
-    if (preview.dataset.objectUrl) {
-      URL.revokeObjectURL(preview.dataset.objectUrl);
+  let selectedFile = null;
+  let previewURL = null;
+  let isSubmitting = false;
+
+  // SELECT RECEIPT
+  fileInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    selectedFile = null;
+    submit.disabled = true;
+    review.classList.remove("show");
+    status.textContent = "";
+
+    if (previewURL) {
+      URL.revokeObjectURL(previewURL);
+      previewURL = null;
     }
 
-    const url = URL.createObjectURL(file);
-
-    preview.src = url;
-    preview.dataset.objectUrl = url;
-    preview.hidden = false;
-
-    document.getElementById("receiptStatus").textContent =
-      "Receipt selected. Preview only; not uploaded.";
-  } else {
     preview.hidden = true;
-    document.getElementById("receiptStatus").textContent = "";
-  }
-});
 
-/* =====================================
-   9. DEMO RECEIPT BUTTON
-===================================== */
-
-document.getElementById("receiptSubmit")
-  ?.addEventListener("click", () => {
-
-    const file = receiptInput?.files?.[0];
-    const status = document.getElementById("receiptStatus");
-    const review = document.getElementById("receiptReviewStatus");
-
-    if (!file || !file.type.startsWith("image/")) {
-      status.textContent = "Please choose a valid receipt photo first.";
-      review.classList.remove("show");
+    if (!file) {
+      fileName.textContent = "No file chosen";
       return;
     }
 
-    status.textContent =
-      "Demo only — no receipt was sent to a server.";
+    if (!file.type.startsWith("image/")) {
+      status.textContent = "Please select a valid image.";
+      fileName.textContent = "Invalid file";
+      this.value = "";
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      status.textContent = "Image must be less than 10MB.";
+      this.value = "";
+      fileName.textContent = "No file chosen";
+      return;
+    }
+
+    selectedFile = file;
+
+    previewURL = URL.createObjectURL(file);
+    preview.src = previewURL;
+    preview.hidden = false;
+
+    fileName.textContent = file.name;
+
+    submit.disabled = false;
+    submit.textContent = "Submit Receipt";
+
+  });
+
+  // COPY BANK ACCOUNT
+  copyButton?.addEventListener("click", async function () {
+
+    const number = accountNumber.textContent.trim();
+
+    try {
+      await navigator.clipboard.writeText(number);
+      this.textContent = "COPIED ✓";
+
+      setTimeout(() => {
+        this.textContent = "COPY";
+      }, 2000);
+
+    } catch (error) {
+      status.textContent = "Please copy manually: " + number;
+    }
+
+  });
+
+  // SUBMIT RECEIPT
+  submit.addEventListener("click", function () {
+
+    if (!selectedFile || isSubmitting) {
+      status.textContent = "Please select your receipt photo first.";
+      return;
+    }
+
+    isSubmitting = true;
+    submit.disabled = true;
+    submit.innerHTML = '<span class="submit-loader"></span> Processing...';
 
     review.classList.remove("show");
-    void review.offsetWidth;
-    review.classList.add("show");
-});
+    status.textContent = "";
 
-/* =====================================
-   10. RESTORE LAST ACTIVE TAB
-===================================== */
+    setTimeout(function () {
 
-const savedTab = localStorage.getItem("elmis_active_tab");
+      submit.classList.remove("loading");
+      submit.textContent = "✓ RECEIPT SUBMITTED";
 
-if (savedTab) {
-  const savedButton = document.querySelector(
-    '.tab[data-tab="' + savedTab + '"]'
-  );
+      review.classList.add("show");
 
-  if (savedButton) savedButton.click();
-}
+      status.textContent =
+        "Demo only — receipt selected but NOT uploaded to a server.";
+
+    }, 1500);
+
+  });
+
+  // RESTORE LAST ACTIVE TAB
+  const savedTab = localStorage.getItem("elmis_active_tab");
+
+  if (savedTab) {
+    const button = document.querySelector(
+      '.tab[data-tab="' + savedTab + '"]'
+    );
+
+    if (button) button.click();
+  }
+
+})();
+
 </script>
 </body></html>
